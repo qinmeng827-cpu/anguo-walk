@@ -1,0 +1,443 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>黄州 · 安国寺与青云塔 ｜ V21</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#243d35;--faint:#53685d;--red:#973920;--paper:#fbf7eb;--line:#4c5e4b30;--wash:#355a4710;--ser:STSong,SimSun,'Songti SC',serif;--edge:max(20px,env(safe-area-inset-bottom));--left:max(24px,env(safe-area-inset-left));--top:max(22px,env(safe-area-inset-top))}
+body{margin:0;overflow:hidden;font:16px/1.5 "Microsoft YaHei",sans-serif;color:var(--ink);user-select:none;background:#dedfce}
+body.night{--ink:#fff6dd;--faint:#e9debd;--red:#ffbe8a;--paper:#162c33;--line:#ffebc736;--wash:#fff6dd0e}
+main{position:fixed;inset:0;background:radial-gradient(ellipse at 62% 31%,#fbf8e9ad,transparent 70%),linear-gradient(#d0dacf,#f4f0de 68%,#e9e3d1)}
+.dusk main{background:radial-gradient(ellipse at 25% 24%,#ffffddbf,transparent 49%),linear-gradient(#a7adb5,#f4d9af 65%,#d6bf9f)}
+.night main{background:radial-gradient(ellipse at 57% 36%,#2a4454,transparent 70%),linear-gradient(#091321,#132435)}
+canvas{display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+button{border:0;background:var(--wash);color:inherit;font:inherit;font-weight:500;min-height:46px;min-width:46px;padding:7px 12px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d59346;outline-offset:-3px}
+button.on,button.now,#useNearby{background:#25493f;color:#fff5da}
+button.accent,#walk{background:#9a391f;color:#fff9eb}
+@media(hover:hover){button:hover{box-shadow:inset 0 0 0 2px #bf8545b0;filter:brightness(1.08)}}
+button:active{filter:brightness(.91)}
+[hidden],body:not(.walking) :is(#walker,#starts),.walking :is(header,aside,#sights,#orbit,#label),.doing :is(header,aside),body:not(.doing) :is(#actDock,#story),body:not(.clean) #restore,.clean :is(header,.tray,#walker,#tags,#useNearby,#story,#toast),.opened :is(#pad,#how,#useNearby,#story){display:none!important}
+header,#how,#story{position:fixed;left:var(--left);top:var(--top);display:flex;align-items:center;gap:13px;pointer-events:none;color:#fff8df;text-shadow:0 1px 6px #1f1006}
+body:not(.walking):not(.doing):not(.clean) main:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 525px 185px at 0 0,#151108bc,transparent),linear-gradient(0deg,#17130b4a,transparent 17%)}
+header b{font:18px/1 var(--ser);writing-mode:vertical-rl;letter-spacing:3px;background:#93321e;border:1px solid #ffe3af;border-radius:4px;box-shadow:0 0 0 2px #922a17;padding:5px 3px 2px}
+h1{font:27px/1.25 var(--ser);letter-spacing:3px;margin:0}
+.panel{font-size:14px;margin-top:5px;display:flex;align-items:center;gap:10px}
+.panel strong{font-weight:500;letter-spacing:1.5px}.panel em{font:italic 17px Georgia;color:#ffe0a1;border-right:1px solid #ffedbf80;padding-right:10px}
+.panel p{display:none}
+.tray,.sheet,dialog,#toast,#restore,#status{color:var(--ink);background:var(--paper);box-shadow:0 8px 32px #120e0740,0 1px 4px #1e1d1226;border:1px solid var(--line)}
+.tray,#toast,#status{position:fixed;bottom:var(--edge);left:50%;transform:translateX(-50%);display:flex;gap:5px;border-radius:19px;align-items:center;padding:7px;max-width:calc(100% - 20px);white-space:nowrap}
+.tray button{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 22px;min-height:51px;border-radius:13px;font-weight:600}
+.tray button:not(.accent,.on,#walk){background:transparent}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.more path{stroke-width:3.6}
+#veil{position:fixed;inset:0;background:#0d140f40;z-index:3;touch-action:none}
+.sheet,dialog{position:fixed;z-index:4;width:min(394px,calc(100% - 24px));max-height:calc(100dvh - var(--top) - var(--edge));right:max(22px,env(safe-area-inset-right));bottom:var(--edge);border-radius:19px;padding:0 20px 20px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.hd,.musicZone,.song,.songCtrl,#mix label,.tail,#catalogue button{display:flex;align-items:center;gap:8px}
+.hd{position:sticky;top:0;background:var(--paper);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px;z-index:1}
+.hd strong{font:600 22px var(--ser);margin-right:auto}.fold,dialog button{font-size:26px;padding:0;line-height:1}
+h3,small,p,#story{font-size:14px;color:var(--faint);line-height:1.75}
+small{display:block;margin-top:10px}h3{margin:17px 0 8px;font-weight:600;letter-spacing:.06em;color:var(--red)}
+.pair,.trio,nav,#sub,#stops,#catalogue{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+#places .interact{width:100%}
+#catalogue button{justify-content:space-between;width:100%;text-align:left}
+#catalogue{grid-template-columns:1fr}#catalogue span{color:var(--red);font-size:14px;min-width:56px}
+#catalogue i{margin-left:auto;font-style:normal;opacity:.6}
+.musicZone{justify-content:space-between;font-size:15px}.song,.songCtrl,.tail{margin-top:10px}
+.song button:first-child{flex:1;display:flex;align-items:center;gap:8px;min-width:0}.song bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.song time,#songPos,output{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+#mix label{margin-top:6px;gap:14px}input{flex:1;min-width:0;height:44px;margin:0;accent-color:#a74c31;cursor:pointer}
+.tail{flex-wrap:wrap}.tail button{flex:auto}.songCtrl button,.tail button{padding:6px 8px;font-size:15px}
+dialog{inset:0;margin:auto;width:min(670px,94vw);padding:20px;user-select:text}
+dialog button{float:right;position:sticky;top:0;background:var(--paper);border:1px solid var(--line)}
+dialog::backdrop{background:#12140cb0}dialog a{color:var(--red);overflow-wrap:anywhere}
+#tags button{position:absolute;transform:translateX(-50%);background:var(--paper);box-shadow:0 2px 7px #0003;font-size:14px}
+#how,#story,#useNearby{border-radius:12px;padding:12px 16px;background:#172b25df;box-shadow:0 3px 16px #20140e30}
+#how{display:block}#how small,#story{color:#fff3d8;margin:0}
+#pad{position:fixed;left:var(--left);bottom:var(--edge);width:122px;aspect-ratio:1;background:#1c251e52;border:2px solid #fff9e099;border-radius:50%;touch-action:none;cursor:move}
+#pad i{position:absolute;inset:30%;border-radius:50%;background:#fff8e7df;box-shadow:0 2px 9px #0005;pointer-events:none}
+#useNearby{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--edge) + 86px);border:1px solid #ffde98aa;min-height:50px}
+#actDock #reading{padding:0 14px;display:block;line-height:1.3}#reading:disabled{cursor:default;box-shadow:none;opacity:1}#actHelp{margin:0}
+#story{max-width:min(370px,90vw);display:block;font-size:15px;padding:15px 19px}
+#restore{position:fixed;right:12px;top:var(--top);opacity:.68;font-size:14px}
+#toast,#status{padding:12px 18px;z-index:6;white-space:normal;width:max-content;bottom:calc(90px + var(--edge));pointer-events:none}
+#status{bottom:45%;font:20px var(--ser)}
+@media(max-width:800px),(max-height:520px){
+:root{--left:max(14px,env(safe-area-inset-left));--edge:max(12px,env(safe-area-inset-bottom));--top:max(13px,env(safe-area-inset-top))}
+body{font-size:15px}.tray{gap:3px;padding:5px;border-radius:16px}.tray button{padding:7px 12px;min-height:46px;gap:5px}
+h1{font-size:22px}.panel{font-size:13px;margin-top:2px}header{gap:10px}header b{font-size:15px}
+#how{padding:9px 13px}#how small{display:none}#pad{width:100px}
+.sheet{right:max(12px,env(safe-area-inset-right));padding:0 14px 15px}
+.sheet button{padding:6px 8px}.hd{padding:9px 0}
+#actDock #reading{padding:0 6px}#actHelp{font-size:13px}
+#story{font-size:14px}
+}
+@media(max-width:660px){
+.tray{width:min(420px,calc(100% - 20px));display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr}
+.tray button{flex-direction:column;padding:5px 1px;font-size:15px;gap:2px}.tray svg{width:20px;height:20px}
+#bar{grid-template-columns:1fr 1fr 1.28fr 1fr}
+.sheet{width:100%;right:0;bottom:0;border-radius:18px 18px 0 0;padding-bottom:calc(var(--edge) + 12px)}
+#pad{bottom:calc(84px + var(--edge));width:94px}#useNearby{left:auto;right:12px;transform:none;bottom:calc(var(--edge) + 105px);padding:10px;max-width:calc(100% - 130px)}
+#actDock{display:flex;justify-content:space-between;padding:6px;white-space:normal}#actDock button{padding:7px 10px;white-space:nowrap}
+#actDock #reading{padding:0;text-align:center}#actHelp{font-size:12px;line-height:1.4}
+#story{top:var(--top);bottom:auto;left:50%;transform:translateX(-50%);width:94%;max-width:410px}
+}
+@media(max-height:520px) and (orientation:landscape){
+#bar{left:auto;right:max(12px,env(safe-area-inset-right));transform:none;width:auto;display:flex}
+#bar button{flex-direction:row;padding:7px 11px}
+#useNearby{bottom:calc(72px + var(--edge));left:auto;right:var(--left);transform:none}
+#story{top:var(--top);bottom:auto;left:var(--left);transform:none}
+#how{font-size:14px}
+}
+@media(pointer:coarse){#how small{display:none}}
+@media(max-width:380px){.song time{display:none}#mix .songCtrl button{padding:5px}#actDock button{font-size:14px;padding:7px}.sheet button{font-size:15px}.sheet .fold{font-size:25px}}
+
+#reading small{font-weight:400}
+body:not(.walking) #more .audio{display:none}
+body:not(.walking) #more .interact{grid-column:1/-1}
+@media(max-width:380px){#actDock #reading{padding:0;font-size:13px;white-space:normal}#reading small{font-size:12px}#actDock{gap:1px}}
+@media(max-height:520px) and (orientation:landscape){#story{max-width:min(37vw,300px);font-size:13px;padding:9px 12px;line-height:1.6}}
+#tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#tiers button{padding:6px 2px}
+#detailHint{font-size:13px;margin:8px 0;color:var(--faint)}
+#forecast{position:fixed;right:var(--left);top:var(--top);display:flex;align-items:center;gap:8px;background:#182e29d6;color:#fff6dc;box-shadow:0 3px 14px #1121152e;border:1px solid #fff3d04a;border-radius:24px;padding:7px 16px;min-height:44px}
+#forecast svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45}
+:is(.clean,.walking,.doing,.opened) #forecast{display:none}
+@media(max-width:460px){#forecast{padding:6px 10px;gap:4px;font-size:14px;right:10px}#forecast svg{width:16px}}
+@media(max-width:358px){#forecast svg{display:none}#forecast{padding:5px 8px;gap:2px}}
+#zoomLabel{display:block;margin-top:14px;color:var(--ink)}
+#zoomLabel span{font-size:14px;color:var(--faint)}
+#walkZoom{display:block;width:100%}
+.templeActions{margin-bottom:10px}
+body:not(.seated) :is(#seatBar,#seatHud),.seated :is(#actDock,#story),.clean #seatHud,.opened :is(#seatBar,#seatHud){display:none!important}
+#seatHud{position:fixed;top:var(--top);left:50%;transform:translateX(-50%);color:#fff2d5;pointer-events:none;text-align:center;white-space:nowrap}
+#seatTag,#verse{background:#162d26e3;border-radius:10px;padding:9px 18px;box-shadow:0 4px 21px #110c0840}
+#verse{width:max-content;margin:12px auto;padding:9px 22px}
+#verse small{margin:0;color:#f6d390;letter-spacing:2px}
+#verse strong{display:block;font:26px/1.6 var(--ser);letter-spacing:.2em}
+#seatMap{width:min(580px,96vw)}
+.altar,.aisle{text-align:center;font-family:var(--ser);color:var(--red);margin:12px 0}
+.chart{display:flex;gap:22px}.chart>div{display:grid;grid-template-columns:repeat(4,1fr);flex:1;gap:7px}
+.chart button{padding:1px;min-width:44px;border:1px solid var(--line);border-radius:50%;aspect-ratio:1;color:var(--red);background:#c7562a17}
+.chart button:disabled{color:var(--faint);background:var(--wash);border-style:dashed;cursor:default}
+.chart button.on{color:white;background:#24473b}
+#seatBar button{padding:8px 15px;white-space:nowrap}
+@media(max-width:660px){
+#seatBar{display:flex;justify-content:space-around;width:min(366px,97vw)}
+#seatBar button{font-size:15px;padding:7px;min-width:44px;min-height:48px}
+#seatMap{width:100%}
+#verse strong{font-size:21px}
+#seatTag{font-size:14px}
+}
+@media(max-width:463px){
+.chart{flex-direction:column;gap:4px}
+.chart>div{position:relative;max-width:272px;width:100%;align-self:center;gap:5px;padding-left:29px}
+.chart>div:before{content:'左侧';color:var(--faint);position:absolute;writing-mode:vertical-rl;top:40%}
+#chartR:before{content:'右侧'}
+.chart button{max-width:49px;min-height:44px}
+}
+@media(max-height:500px) and (orientation:landscape){
+#seatHud{left:12px;transform:none}
+#seatTag{font-size:13px;padding:6px 10px}
+#verse strong{font-size:18px}
+#verse{padding:6px 12px}
+#seatMap{width:min(544px,96vw)}
+}
+/* 外侧游览栏与取景器 */
+#shore,#snapHere,#composition,#lakeHint,#paddle{position:fixed;top:var(--top);right:max(20px,env(safe-area-inset-right));color:#fff8e3;display:flex;gap:8px;align-items:center}
+#shore{width:164px;flex-direction:column;align-items:stretch}
+#shore>button,#almanac,#snapHere,#composition,#lakeHint,#paddle{background:#102c27b8;backdrop-filter:blur(13px);border:1px solid #fff0cf47;box-shadow:0 3px 16px #131a172b;border-radius:15px}
+#shore>button{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.08em;font-weight:bold;min-height:48px}
+#shore #explore{background:#92361fec;color:#fff9e6}
+#almanac{background:#112d279c;overflow:hidden;margin-top:4px;padding:6px;font-size:14px;text-shadow:0 1px 3px #102b22}
+#almanac button{background:transparent;color:inherit;text-shadow:inherit;padding:4px;min-height:39px;border-radius:8px;width:100%}
+#almanac #forecast{display:flex;position:static;justify-content:space-between;font-weight:bold;box-shadow:none;border:0;padding:4px}
+#forecast span{font-size:13px;color:#ffe3a8;font-weight:normal}
+#forecast span:after{content:' ▴'}#forecast[aria-expanded=false] span:after{content:' ▾'}
+#skyKeys{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+#almanac #skyKeys button{background:#fff9e81a;letter-spacing:.14em}
+#almanac #skyKeys button.on{background:#ffefcd;color:#183a30;text-shadow:none;font-weight:600}
+#almanac #rate{color:#ffebc4;font-size:13px;border-bottom:1px solid #fff2d634;border-radius:0}
+#sand{margin:0 9px 5px;height:2px;background:#fff4}
+#sand i{background:#ffdc91;display:block;width:100%;height:100%;transform-origin:left}
+#snapHere{font-size:14px;padding:6px 14px}
+#lakeHint{left:var(--left);right:auto;font-size:14px;padding:10px 16px;pointer-events:none}
+#paddle{top:auto;right:auto;left:var(--left);bottom:var(--edge);display:grid;grid-template-columns:repeat(3,55px);padding:6px;gap:4px;touch-action:none}
+#paddle button{padding:2px;touch-action:none;background:#fffaec22;font-size:15px}
+#paddle button:active{background:#ae5029}#paddle #helm{grid-column:1/3}
+#paddle button:nth-child(1),#paddle button:nth-child(3){font:26px Arial}
+#composition{left:var(--left);right:auto;padding:4px;gap:1px}
+#composition select,#composition button{padding:5px 10px;background:transparent;color:inherit;font:inherit;border:0;min-height:42px}
+#composition option{color:#17372c;background:#fff8e9}
+#composition button.on{color:#ffe2a5;background:#fff2d624}
+#lines{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.25%,#fff8 33.33%,transparent 33.41%,transparent 66.58%,#fff8 66.67%,transparent 66.75%),linear-gradient(transparent 33.23%,#fff8 33.33%,transparent 33.43%,transparent 66.57%,#fff8 66.67%,transparent 66.77%)}
+#print{inset:0;margin:auto;width:min(900px,96vw);height:fit-content;border-radius:18px}
+#proof{display:block;max-width:100%;max-height:60dvh;margin:auto;user-select:auto}
+#save{display:grid;place-items:center;background:#9a391f;color:white;text-decoration:none;border-radius:10px}
+#catalogue button:is([data-act="17"],[data-act="18"],[data-act="19"]){box-shadow:inset 3px 0 #b35833;background:#bd85411c;font-weight:bold}
+:is(.doing,.clean,.opened) #shore,body:not(.doing) #snapHere,.picture #snapHere,body:not(.rowing) #paddle,body:not(.rowing,.flying) #lakeHint,body:not(.picture) #composition,:is(.clean,.opened) :is(#composition,#lines,#snapHere,#lakeHint,#paddle,#actDock),.opened :is(#bar,aside),.seated #snapHere{display:none!important}
+@media(max-width:950px){#paddle{bottom:calc(78px + var(--edge))}#how{max-width:calc(100vw - 200px)}}
+@media(max-width:660px),(max-height:520px){
+#shore{width:128px;right:max(10px,env(safe-area-inset-right));gap:5px}
+#shore>button{font-size:14px;letter-spacing:0;gap:7px;min-height:42px;border-radius:12px;padding:4px}
+#shore svg{width:18px}#almanac{font-size:13px;margin:0;padding:4px}
+#almanac #forecast{display:flex;padding:0;gap:1px;justify-content:space-evenly;font-size:13px}
+#forecast span{font-size:12px}#almanac button{min-height:38px}
+#how{max-width:calc(100vw - 157px);font-size:13px}
+#paddle{grid-template-columns:repeat(3,49px)}
+#lakeHint{max-width:calc(100vw - 132px);font-size:13px;padding:8px 11px}
+#composition{font-size:14px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#snapHere{right:12px;min-height:42px}
+.doing:not(.rowing,.flying) #story{top:calc(var(--top) + 54px)}
+.walking #artQuick{max-width:calc(100vw - 155px);left:var(--left);transform:none;top:calc(var(--top) + 77px);font-size:12px;white-space:normal}
+}
+@media(max-width:380px){h1{font-size:18px;letter-spacing:1px}header{gap:7px}#shore{width:119px}#almanac #forecast{font-size:12px}#composition select,#composition button{padding:3px 6px}}
+@media(max-width:340px){header b{display:none}.panel{letter-spacing:0;font-size:12px}.panel strong{letter-spacing:0}}
+@media(max-height:520px){#shore{flex-flow:row wrap;width:265px;justify-content:flex-end}#shore>button{width:125px}#almanac{width:255px}#skyKeys{grid-template-columns:repeat(6,1fr)}#skyKeys button{min-width:0!important;font-size:12px;letter-spacing:0!important}#almanac #forecast{width:55%;float:left}#almanac #cycle{width:44%}#seasons:not([hidden]){clear:both}#seasons:not([hidden])~#cycle{position:absolute;right:5px;top:4px}#how{max-width:40vw}#sand{clear:both}#paddle{bottom:var(--edge)}.rowing #actDock{left:auto;transform:none;right:10px;width:auto}.walking #artQuick{top:calc(var(--top) + 57px)}}
+@media(max-height:520px) and (max-width:750px){.rowing #actDock button{padding:5px}.rowing #actHelp{display:none}.rowing #actDock{font-size:13px}#paddle{grid-template-columns:repeat(3,46px)}}
+
+
+@media(max-width:465px){#composition{width:max-content;max-width:96vw}#composition button,#composition select{padding:4px 6px}#composition select{max-width:38vw}}
+@media(max-width:355px){#composition button,#composition select{font-size:13px;padding:3px}#composition select{max-width:35vw}}
+@media(min-width:661px) and (max-width:830px) and (min-height:521px){#pad{bottom:calc(var(--edge) + 72px)}}
+body:has(#status) :is(#shore,aside){pointer-events:none}
+#speak,#beacon,#endGuide,#embark{position:fixed;z-index:3;transform:translate(-50%,-50%);border:1px solid #ffe3a2;background:#193a32eb;color:#fff3cd;box-shadow:0 3px 14px #10090055;border-radius:24px;font-size:15px;white-space:nowrap;padding:9px 15px}
+#beacon{background:transparent;box-shadow:none;border:0;width:44px;height:44px;display:grid;place-items:center;padding:0}
+#beacon i{pointer-events:none;width:15px;height:15px;border:2px solid #fff4cd;border-radius:50%;background:#ffbb42;box-shadow:0 1px 6px #723911}
+#embark,#endGuide{left:50%;transform:translateX(-50%);bottom:calc(87px + var(--edge))}
+#endGuide{bottom:auto;top:calc(52px + var(--top))}
+:is(.clean,.opened,body:not(.walking)) :is(#speak,#beacon,#endGuide,#embark){display:none!important}
+@keyframes nimbus{0%,100%{box-shadow:0 0 0 2px #ffc56940,0 0 5px #58311870}55%{box-shadow:0 0 0 7px #ffca7359,0 0 24px #ffba48bf}}
+@media(prefers-reduced-motion:no-preference){#beacon i,#speak,#embark,#useNearby{animation:nimbus 1.85s ease-in-out infinite}}
+#listPeople{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+#listPeople button{font-size:15px;line-height:1.5;padding:9px 3px}
+#speech{font:20px/1.85 var(--ser);text-align:justify;letter-spacing:.04em}
+#ask{display:block;width:100%;background:#25493f;color:#fff5da}
+#talkAll{margin:10px 0}
+#verse{pointer-events:auto;white-space:normal;width:min(558px,94vw);padding:12px 20px}
+#verse strong{font:21px/1.55 var(--ser);letter-spacing:.08em;margin:6px 0 10px;text-wrap:balance}
+#readControls{display:flex;gap:6px;align-items:center;justify-content:center}
+#readControls :is(select,button){color:#ffedc3;background:#35544a;border:1px solid #ffdfaa66;border-radius:7px;font-size:14px;min-height:36px;padding:4px 7px;white-space:nowrap}
+#chapter{min-width:0;flex:1;width:30%;text-overflow:ellipsis}
+#readTime{font:14px sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#progress19{accent-color:#efce87;cursor:pointer;width:100%;margin:7px 0 0;height:19px}
+@media(max-width:650px),(max-height:540px){
+ #embark{left:auto;right:14px;transform:none;bottom:calc(99px + var(--edge))}
+ #verse{padding:7px 10px;margin:6px 0}
+ #verse strong{font-size:17px;margin:3px 0 6px}
+ #readControls{gap:4px}
+ #readTime{font-size:12px}
+ #readControls :is(select,button){font-size:13px;padding:4px}
+ #listPeople button{font-size:14px}
+}
+@media(max-height:540px){#verse small,#seatHud:has(#verse:not([hidden])) #seatTag{display:none}#verse{width:min(424px,69vw)}}
+@media(max-width:370px){#readTime{display:none}#listPeople{grid-template-columns:1fr}}
+
+@media(max-width:660px){
+ #endGuide{top:auto;bottom:calc(86px + var(--edge));right:12px;left:auto;transform:none;font-size:14px}
+ body:has(#embark:not([hidden])) #endGuide{display:none}
+ .route19 button{font-size:14px;padding:9px 4px}
+}
+#beacon i{outline:1px solid #63361299;width:17px;height:17px}
+#speak{font-size:14px;padding:8px 10px}
+
+#guideMenu{display:flex;align-items:center;gap:8px;font-weight:600}
+#destination{min-width:0;width:0;flex:1;background:#fffaf0;color:#203b34;padding:10px 3px;border:1px solid #ab9867;border-radius:10px;font:inherit}
+#navigate{padding:10px 12px}
+#guideNote{display:block;margin:7px 0 16px}
+#wayfinder{position:fixed;display:flex;align-items:center;gap:9px;top:var(--top);left:var(--left);background:#112f2df2;border:1px solid #f5cf86;color:#fff1c8;z-index:3;padding:8px 12px;border-radius:14px;box-shadow:0 4px 16px #190f0944;font-weight:bold;font-size:16px}
+#wayfinder svg{width:31px;height:31px;fill:#ffd460;stroke:#fff7cd;stroke-width:1.2}
+#wayfinder b{font:23px Arial;padding-left:10px;border-left:1px solid #ffecb355}
+body:has(#wayfinder:not([hidden])) #how,:is(.clean,.opened,body:not(.walking)) #wayfinder{display:none!important}
+@keyframes pulseGold{0%,100%{opacity:1;filter:drop-shadow(0 0 5px #ffbd3b)}50%{opacity:.48;filter:none}}
+@media(prefers-reduced-motion:no-preference){#wayfinder svg{animation:pulseGold 1.3s ease-in-out infinite}}
+#embark{bottom:calc(95px + var(--edge));background:#90391cf5;font-weight:600}
+body:has(#embark:not([hidden])) #toast{bottom:calc(155px + var(--edge))}
+@media(max-width:660px),(max-height:520px){
+ #wayfinder{font-size:14px;gap:5px;padding:7px 9px}
+ #wayfinder svg{width:26px;height:26px}
+ #wayfinder b{padding-left:6px}
+ #embark{font-size:14px}
+}
+@media(max-width:365px){#wayfinder{font-size:13px;max-width:calc(100vw - 151px)}#wayfinder svg{flex-shrink:0}#bar button{font-size:13px}}
+
+#resumeTrail{background:#f2e6ce;color:#264239;width:100%;margin:0 0 10px;font-weight:600}
+#shore #culture{background:#f9ebcded;color:#253e34;border-color:#fce7b9}
+#culture svg{stroke:#983d26}
+@media(max-height:640px) and (min-height:521px){#shore{gap:4px}#shore>button{min-height:40px}#almanac button{min-height:32px}}
+@media(max-height:520px){#shore #culture{order:-1}#shore{max-height:calc(100dvh - 100px);overflow:auto;scrollbar-width:thin}}
+body.reading21>:not(main,#folio,script){visibility:hidden!important}
+body.reading21 main:after{display:none}
+#folio{--ink:#253f36;--faint:#53685d;--paper:#fcf7e9;--red:#953d25;--line:#98763d44;--margin:clamp(22px,2.4vw,43px);width:100%;height:100dvh;inset:0;max-width:none;max-height:none;background:transparent;border:0;margin:0;box-shadow:none;overflow:hidden;padding:0;border-radius:0}
+#folio::backdrop{background:transparent}
+#folio[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(395px,34%,565px);grid-template-rows:minmax(0,1fr)}
+#folio button{position:static;float:none;font:500 15px/1.4 "Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;min-height:43px;background:none;border:none;border-radius:7px}
+#sceneWindow{position:relative;min-height:0;min-width:0}
+#sceneLabel{position:absolute;left:var(--left);bottom:var(--edge);display:flex;align-items:center;gap:13px;color:#fff8e4;font:21px/1.35 var(--ser);letter-spacing:2px;text-shadow:0 2px 6px #000}
+#sceneWindow:before{content:"";position:absolute;inset:57% 0 0;background:linear-gradient(transparent,#0b201c8a)}
+#sceneLabel b{background:#9b3d25;box-shadow:0 0 0 2px #9b3d25;border:1px solid #ffe3b2;border-radius:3px;padding:4px 3px;writing-mode:vertical-rl;font-size:15px;font-weight:500;text-shadow:none}
+#folioPaper{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(125deg,#fffdf4,#f7f0df);box-shadow:0 0 22px #291b1245;z-index:1}
+#folioHead,#folioFoot{display:flex;align-items:center;gap:10px;padding:10px var(--margin)}
+#folioHead{color:#fff4d7;background:#163e35;border-bottom:3px solid #c79c60;padding-top:max(10px,env(safe-area-inset-top))}
+#folioHead strong{margin-right:auto;font:600 21px var(--ser);letter-spacing:3px}
+#folio #contents{padding:0 10px;color:#ffe9bb}
+#contents svg{width:17px}
+#folio #contents[aria-expanded=true]{background:#fffae722}
+#folio #folioClose{font:30px/1 Arial;border:1px solid #ffefc855;min-width:43px}
+#folioScroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#b6a88d transparent;overscroll-behavior:contain;padding:clamp(20px,3.4vh,45px) var(--margin);outline-offset:-4px}
+#folioScroll:focus-visible{outline:2px solid #a6905c}
+#readingPage .period{font-size:14px;color:var(--red);letter-spacing:1.5px;display:flex;gap:12px;align-items:center}
+#readingPage .period:after{content:"";height:1px;background:var(--line);flex:1}
+#readingPage h2{font:600 clamp(25px,2.07vw,34px)/1.4 var(--ser);letter-spacing:1px;margin:9px 0 23px;outline:none;text-wrap:balance}
+#readingPage blockquote{margin:0 0 21px;color:#8e381e;font:600 clamp(19px,1.42vw,24px)/1.6 var(--ser);border-left:2px solid #b77b46;padding:1px 0 1px 13px}
+#readingPage cite{display:block;font:13px/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.5px;margin:6px 0 0 8px;color:#805c3d}
+#readingPage p{color:#283d36;font-size:clamp(16px,1.12vw,18px);line-height:1.94;margin:0 0 13px;text-align:justify}
+#readingPage b{font-size:13px;letter-spacing:1px;color:var(--red);margin-right:10px}
+#readingPage .look{background:#3058410f;padding:13px 16px;font:15px/1.85 "Microsoft YaHei",sans-serif;margin:21px 0;color:#344f46;border-radius:6px}
+#readingPage .look b{color:#245244}
+.sources21{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:25px 0 6px}
+.sources21 span{font-size:12px;color:var(--faint)}
+#readingPage a{display:block;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.6}
+#readingPage a:hover span{text-decoration:underline;text-underline-offset:3px}
+#folio small{margin:2px 0 0;font:13px/1.6 "Microsoft YaHei",sans-serif;color:var(--faint)}
+#folioFoot{border-top:1px solid var(--line);justify-content:space-between;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#folioFoot button{padding:0 16px;border:1px solid #25493f40}
+#folio #following{background:#21493f;color:#fff5da}
+#chapterCount{font:italic 17px Georgia;color:#79522e}
+#chapterList h3{margin:18px 0 7px;color:var(--red)}
+#chapterList h3:first-child{margin-top:0}
+#chapterList button{padding:10px 12px;width:100%;justify-content:flex-start;text-align:left;gap:15px;border-bottom:1px solid var(--line);border-radius:0}
+#chapterList button[aria-current=true]{background:#d4c0964a}
+#chapterList em{font:italic 19px Georgia;color:#a4482d}
+@media(max-width:780px) and (min-height:521px),(max-aspect-ratio:4/5){
+ #folio[open]{grid-template-columns:100%;grid-template-rows:35% 65%}
+ #sceneLabel{font-size:17px;bottom:15px;left:18px;gap:9px}
+ #sceneLabel b{font-size:12px}
+ #folioHead,#folioFoot{padding:5px 16px}
+ #folioFoot{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ #folioHead strong{font-size:19px}
+ #folioScroll{padding:17px 21px}
+ #readingPage h2{margin:4px 0 14px;font-size:24px}
+ #readingPage blockquote{margin-bottom:14px;font-size:18px}
+ #readingPage p{line-height:1.82}
+}
+@media(max-height:520px){
+ #folio[open]{grid-template-columns:minmax(0,1fr) min(55%,410px);grid-template-rows:100%}
+ #folioHead,#folioFoot{padding:3px 12px}
+ #folioScroll{padding:15px 18px}
+ #folioHead strong{font-size:17px;letter-spacing:1px}
+ #folioFoot button{padding:0 9px;font-size:14px}
+ #sceneLabel{font-size:16px;letter-spacing:0}
+}
+
+#folio #folioRefs{color:#ffe9bb;padding:0 5px}
+.sources21:focus{outline:none;color:#973920}
+body.reading21 main canvas:not(:first-child){visibility:hidden}
+@media(max-width:360px),(max-height:520px){#folioHead{gap:3px}#folio #contents{padding:0 6px}#folioHead strong{font-size:16px;letter-spacing:1px}}
+@media(max-width:660px) and (min-height:521px){.walking #artQuick{top:calc(var(--top) + 76px);left:var(--left);transform:none;max-width:calc(100vw - 155px)}}
+
+#artQuick{position:fixed;top:var(--top);left:50%;transform:translateX(-50%);border-radius:24px;padding:10px 18px;min-height:44px;background:#163730ed;border:1px solid #fce3ad91;color:#fff4d8;box-shadow:0 3px 15px #14090738;white-space:nowrap;font-size:15px}
+#artQuick[aria-pressed=false]{background:#60331fed}
+#artQuick:hover{border-color:white}
+:is(.clean,.doing,.opened) #artQuick{display:none}
+@media(max-width:850px){#artQuick{top:auto;bottom:calc(var(--edge) + 75px);font-size:14px;padding:7px 13px}.walking #artQuick{bottom:auto;top:calc(var(--top) + 57px)}}
+</style><meta name="description" content="步入黄州安国寺，登临青云塔畔，读十二篇随景故事。可在浏览器中漫游、听钟、泛舟、体验六种光景。三维艺术推演。"><meta property="og:image" content="https://qinmeng827-cpu.github.io/anguo-walk/view.jpg"><link rel="icon" href="icon.svg"></head>
+<body><main></main><button id="artQuick" hidden aria-pressed="true">AI 复色示意　切换原图</button><div id="tags" hidden></div>
+<header><b>黄州</b><div><h1>安国寺与青云塔</h1><div class="panel"><em></em><strong></strong><p></p></div></div></header><section id="shore">
+<button class="interact" id="explore"><svg viewBox="0 0 24 24"><path d="M12 20Q2 19 2 9Q9 9 12 16Q15 9 22 9Q22 19 12 20ZM8 10Q9 6 12 3Q15 6 16 10"/></svg>互动游览</button>
+<button id="culture" aria-haspopup="dialog" aria-keyshortcuts="C" title="文化导览（C）"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20M5 9L9 9.5M15 9.5L19 9"/></svg>文化导览</button>
+<button id="postcard"><svg viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>地标打卡</button>
+<div id="almanac">
+<button id="forecast" aria-expanded="true" aria-controls="seasons">时令与光景<span>晴日</span></button>
+<div id="seasons"><div id="skyKeys"></div><button id="rate">每景 30 秒</button></div>
+<button id="cycle" aria-pressed="true"></button><div id="sand"><i></i></div>
+</div></section>
+<button id="snapHere" aria-label="拍摄当前画面"><svg viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>拍照</button>
+<div id="paddle"><button data-oar="ArrowLeft" aria-label="左转">↶</button><button data-oar="ArrowUp">划行</button><button data-oar="ArrowRight" aria-label="右转">↷</button><button id="helm">船头视角</button><button data-oar="ArrowDown">倒划</button></div>
+<div id="lakeHint"></div>
+<div id="composition"><select id="landmark" aria-label="选择打卡地标"></select><button id="guestPose">合影</button><button id="thirds">九宫格</button><button id="caption">题签</button></div><div id="lines" hidden></div>
+<section id="print" class="sheet" hidden><div class="hd"><strong>打卡留影</strong><button class="fold" aria-label="关闭预览">×</button></div><img id="proof" alt="实景预览"><p id="spec"></p><div class="pair"><button id="retake">重新构图</button><a id="save" download>保存照片</a></div></section>
+<aside class="tray"><button id="walk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 12l2-4 4-1 4 5 4 1M12 8l-2 6-5 7m5-7 5 2 2 5"/></svg><span>开始漫游</span></button><button class="places"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 20 4 14 4 10a8 8 0 1 1 16 0c0 4-6 10-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>地点指路</span></button><button class="audio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4m4-8v13m4-15v18m4-14v13m4-7v4"/></svg><span>声音</span></button><button class="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h.5m7.3 0h.5m7.3 0h.5"/></svg><span>更多</span></button></aside>
+<section id="walker">
+<div class="tray" id="bar"><button id="leave"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H4v14h6m-1-7h12m-5-5 5 5-5 5"/></svg><span>退出</span></button><button class="places"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 20 4 14 4 10a8 8 0 1 1 16 0c0 4-6 10-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>地点指路</span></button><button id="pov"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>跟随视角</span></button><button class="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h.5m7.3 0h.5m7.3 0h.5"/></svg><span>更多</span></button></div>
+<div id="pad"><i></i></div><div id="how"><strong id="where"></strong><small>WASD 行走　拖动转头　Shift 快走　V 切换视角</small></div>
+</section>
+<button id="speak" hidden></button><button id="beacon" aria-label="就近互动" hidden><i></i></button><button id="embark" hidden>点木船或此处登舟</button><button id="wayfinder" hidden aria-label="结束指路"><svg viewBox="0 0 32 32"><path d="M16 1 29 28 16 22 3 28Z"/></svg><span></span><b>×</b></button><button id="endGuide" hidden></button>
+<section id="dialogue" class="sheet" hidden><div class="hd"><strong id="who"></strong><button class="fold" aria-label="结束对话">×</button></div><p id="speech"></p><button id="ask"></button><button id="talkAll">换个人聊</button><small>游览中的虚构对话</small></section>
+<section id="register" class="sheet" hidden><div class="hd"><strong>与游人交谈</strong><button class="fold" aria-label="关闭名册">×</button></div><small>在这里能找到全部三十位角色。漫游时也可以走近，轻点人物头顶的对话提示。</small><div id="listPeople"></div></section>
+<div id="veil" hidden></div>
+<section id="places" class="sheet" hidden><div class="hd"><strong>地点</strong><button class="fold" aria-label="关闭地点">×</button></div>
+<div id="guideMenu"><label for="destination">箭头指路</label><select id="destination" aria-label="指路目的地"></select><button id="navigate" class="accent">指路</button></div><small id="guideNote"></small><button id="resumeTrail">➜　沿途指路</button><div class="pair route19"><button class="accent" id="toPagoda">步行到青云塔</button><button class="accent" id="toLake">步行到莲池</button></div><small>自动步行可随时接管。下方地点可直接到达。</small><div id="sights"><nav aria-label="场景视角"></nav><h3 id="subTitle">当前场景</h3><div id="sub"></div><p id="intro"></p></div>
+<div id="starts"><select id="travel" aria-label="切换地点" hidden></select><div id="stops"></div><p>山门外向东走，沿石阶登塔坪，可绕至塔后。佛后从弥勒对面的门进入后院。后院景观为推想。</p></div>
+<button class="interact accent">互动游览　↗</button>
+</section>
+<section id="more" class="sheet" hidden><div class="hd"><strong>更多</strong><button class="fold" aria-label="关闭更多">×</button></div>
+<div class="pair"><button class="interact accent">互动游览</button><button class="audio">声音</button></div>
+<label id="zoomLabel">行走视角　<span id="zoomText"></span><input type="range" id="walkZoom" min="-18" max="30" step="1" value="0" aria-label="行走视角"></label>
+<h3>时令与光景</h3><div class="trio" id="weather"><button id="dawn">晨雾</button><button id="day">晴日</button><button id="dusk">薄暮</button><button id="night">月夜</button><button id="rain">听雨</button><button id="snow">初雪</button></div>
+<h3>画质</h3><div id="tiers"><button>流畅</button><button>标准</button><button>高清</button><button>极致</button></div><p id="detailHint"></p>
+<h3>游览设置</h3><div class="pair"><button id="play">暂停动画</button><button id="reset">回到全景</button><button id="orbit">环绕</button><button id="label">标注</button><button id="hints">就近提示 · 开</button><button id="hideUI">隐藏界面</button><button id="artControl" aria-pressed="true" style="grid-column:1/-1">壁画 · AI 复色示意　切换原图</button><button id="seatsMode"  aria-pressed="true" style="grid-column:1/-1">中坛 · 三尊推演　切换单尊</button><button id="quality" style="grid-column:1/-1">接触阴影</button><button id="info">建模依据</button><button id="help">操作说明</button></div>
+</section>
+<section id="helpBox" class="sheet" hidden><div class="hd"><strong>操作说明</strong><button class="fold" aria-label="关闭操作说明">×</button></div>
+<h3>观景</h3><p>拖动旋转，双指或滚轮缩放，外景可右键平移。右侧可手选时令、暂停或恢复循环。点时长切换 30、60、12 秒。点「更多」切换画质。点「地点」切换场景，殿内与山门内另有分镜。配乐默认开启。若浏览器限制自动播放，点按页面即可启动。点声音按钮可暂停或换曲。</p>
+<h3>漫游</h3><p>从山门外以跟随视角起步。拖动转头，左下摇杆或 WASD 移动，Shift 快走。Q / E 转向，PageUp / PageDown 抬头、低头。V 切换跟随，R 回到当前起点。F 进入或退出。</p>
+<p>第一人称下滚轮向后、双指捏合或按减号拉远，按加号拉近，0 恢复。也可从「更多」调整视角。跟随时同步调整镜头距离。</p><h3>天王殿壁画</h3><p>在「地点 → 大殿」中选择「西方净土变」或「法华经变」。按 G 或点画面上的按钮，可在 AI 复色示意与原始影像之间切换。漫游走入天王殿时也能切换。</p><h3>大殿</h3><p>按 B 或点「更多」中的中坛按钮切换三尊、单尊。两种均为陈设推演。</p><p>在供案前焚香。靠近蒲团，点提示或点空蒲团盘坐。点「选座」查看全部 24 个座位。坐下可礼佛、诵读《金刚经》三十二分全文。诵读为合成语音，随音效音量。按 Esc 或点起身回到原位。</p><h3>文化导览</h3><p>全景或行走时点右上方「文化导览」或按 C。用目录、左右键逐篇看景读史。合上读本回到原处。文内链接需联网，点击才会打开。</p><h3>沿路游览</h3><p>点「开始漫游」，看左上角和地面指引。到站收起箭头，走出站点后再提示下一站。也可在「地点指路」选择其他目的地，点「指路」后自己走。金色箭头随转向更新，距离按步行路线估算。点 × 或 Esc 结束。点「地点指路 → 沿途指路」可恢复。老寺长花园需切换区域。也可以选步行到青云塔或莲池，由角色沿路走到目的地。按方向键或拖动可接管。塔后下石阶，沿栈道转向水面，走到码头点木船、登舟提示或按回车，向前划离码头。老寺为独立游览区。</p><p>走近钟、香炉、蒲团等并面向目标，轻点金色光点或底部提示。走近人物，点对话或按 T。「互动游览」还可打开人物名册、细看供案。对白为虚构。诵读可选章节、拖进度、暂停和续诵，离席保留本页进度。</p><h3>湖上游览与打卡</h3><p>泛舟时长按方向键或 WASD，拖动环顾，滚轮或双指缩放。孔明灯会自动入夜，轻点天空放飞。两项均为虚拟创作。地标打卡可选此刻画面或指定地点，拖动构图，空格拍照。互动中也可点拍照或按 P 直接拍下当前视角。照片仅保存到本机。</p><h3>互动</h3><p>走近后面向实物，等提示出现，点提示或按空格进入。点右侧「互动游览」或按 I。湖面从互动游览进入。返回键或 Esc 回原位。</p><p>H 隐藏或显示界面，M 切换声音。未出现互动提示时，行走中按空格暂停或恢复动画。</p></section>
+<section id="mix" class="sheet" hidden aria-label="声音设置">
+<div class="hd"><strong>声音</strong><button id="muteAll">全部静音</button><button class="fold" aria-label="关闭声音面板">×</button></div>
+<div class="musicZone"><div class="sequence">室内循环　A → B → A</div><button id="zoneMode" title="切换随景播放、固定室外、固定室内">随景播放</button></div>
+<div class="song"><button id="row0"><span>A</span><bdi>曲目 A</bdi><time>—</time></button><button id="replace0" aria-label="替换第一首">替换</button></div>
+<div class="song"><button id="row1"><span>B</span><bdi>曲目 B</bdi><time>—</time></button><button id="replace1" aria-label="替换第二首">替换</button></div>
+<div class="songCtrl"><button id="toggleScore">播放配乐</button><button id="nextSong" aria-label="下一首" title="下一首">下首</button><input type="range" id="songProgress" min="0" max="1000" value="0" aria-label="播放进度"><time id="songPos">0:00</time></div>
+
+<label>配乐<input id="score" type="range" value="51"><output id="scoreVal"></output></label>
+<label>环境<input id="ambience" type="range" value="55"><output id="ambienceVal"></output></label>
+<label>音效<input id="effects" type="range" value="65"><output id="effectsVal"></output></label>
+<div class="tail"><button id="toggleAir">开启环境声</button><button id="importMusic">导入两首</button><button id="original" hidden>恢复双曲</button></div>
+<input id="localMusic" type="file" accept="audio/*,.mp3,.wav,.m4a" hidden>
+<small id="zoneHint">室内外自动换曲，各自续播。点「随景播放」可固定曲单。</small>
+<small>仅替换当前曲单，刷新后恢复四首内嵌配乐。</small>
+</section>
+
+<section id="acts" class="sheet" hidden><div class="hd"><strong>互动游览</strong><button class="fold" aria-label="关闭互动游览">×</button></div><div class="pair templeActions"><button class="accent" id="selectSeat">蒲团选座</button><button id="offer">佛前焚香</button></div><div class="pair templeActions"><button id="meet">与游人交谈</button><button id="seeArt">供案细赏</button></div><div id="catalogue"></div><small>造像与题刻为示意。钟、木鱼、莲灯为游览创作。点「返回」回到进入前的位置。</small></section>
+<section id="seatMap" class="sheet" hidden>
+<div class="hd"><strong>蒲团选座</strong><span id="seatCount"></span><button class="fold" aria-label="关闭选座">×</button></div>
+<div class="altar">大 雄 宝 殿　·　佛 前</div>
+<div class="chart"><div id="chartL"></div><div id="chartR"></div></div>
+<div class="aisle">殿 门</div><small>面向佛坛，前排在上。数字从中间向外排列。「客」表示来客正在使用或已选定此座。点空位即可盘坐。</small>
+</section>
+<div id="seatHud"><div id="seatTag"></div><div id="verse" hidden><small>金刚般若波罗蜜经</small><strong id="line">如是我闻。</strong><div id="readControls"><select id="chapter" aria-label="诵读章节"></select><time id="readTime"></time><button id="begin19">从头</button><button id="verseEnd">停止</button></div><input type="range" id="progress19" min="0" max="1873.32" step=".1" value="0" aria-label="诵读进度"></div></div>
+<script type="application/json" id="scripture">[["法会因由分第一",0,[[0.11,"如是我闻。"],[1.867,"一时，"],[2.726,"佛在舍卫国祇树给孤独园，"],[5.497,"与大比丘众千二百五十人俱。"],[9.142,"尔时，"],[10.015,"世尊食时，"],[11.461,"著衣持钵，"],[12.711,"入舍卫大城乞食。"],[15.241,"于其城中，"],[16.386,"次第乞已，"],[17.907,"还至本处。"],[19.684,"饭食讫，"],[20.753,"收衣钵，"],[21.702,"洗足已，"],[22.756,"敷座而坐。"]]],["善现启请分第二",24.888,[[24.998,"时，"],[25.706,"长老须菩提，"],[27.227,"在大众中，"],[28.372,"即从座起，"],[29.757,"偏袒右肩，"],[31.293,"右膝著地，"],[32.513,"合掌恭敬。"],[34.331,"而白佛言："],[35.716,"希有世尊！"],[37.674,"如来善护念诸菩萨，"],[39.858,"善付嘱诸菩萨。"],[42.102,"世尊！"],[43.517,"善男子、善女人，"],[45.957,"发阿耨多罗三藐三菩提心，"],[49.135,"应云何住？"],[51.033,"云何降伏其心？"],[53.382,"佛言："],[54.331,"善哉，"],[55.325,"善哉。"],[56.71,"须菩提！"],[58.322,"如汝所说："],[59.496,"如来善护念诸菩萨，"],[61.605,"善付嘱诸菩萨。"],[63.864,"汝今谛听，"],[65.219,"当为汝说："],[66.454,"善男子、善女人，"],[68.698,"发阿耨多罗三藐三菩提心，"],[71.786,"应如是住，"],[73.051,"如是降伏其心。"],[75.28,"唯然，"],[76.243,"世尊！"],[77.554,"愿乐欲闻。"]]],["大乘正宗分第三",79.536,[[79.596,"佛告须菩提："],[81.253,"诸菩萨摩诃萨，"],[83.015,"应如是降伏其心："],[84.928,"所有一切众生之类，"],[87.111,"若卵生、若胎生、若湿生、若化生；"],[91.373,"若有色、若无色；"],[93.452,"若有想、若无想、若非有想非无想，"],[97.257,"我皆令入无馀涅槃而灭度之。"],[101.037,"如是灭度无量无数无边众生，"],[104.139,"实无众生得灭度者。"],[106.76,"何以故？"],[108.446,"须菩提！"],[110.058,"若菩萨有我相、人相、众生相、寿者相，"],[114.967,"即非菩萨。"]]],["妙行无住分第四",117.192,[[117.302,"复次，"],[118.311,"须菩提！"],[119.767,"菩萨于法，"],[121.017,"应无所住，"],[122.373,"行于布施。"],[124.18,"所谓不住色布施，"],[126.198,"不住声、香、味、触、法布施。"],[130.43,"须菩提！"],[132.041,"菩萨应如是布施，"],[133.939,"不住于相。"],[135.596,"何以故？"],[137.282,"若菩萨不住相布施。"],[139.722,"其福德不可思量。"],[142.102,"须菩提！"],[143.713,"于意云何？"],[145.445,"东方虚空，"],[146.77,"可思量不？"],[148.472,"不也，"],[149.587,"世尊！"],[150.912,"须菩提！"],[152.523,"南、西、北方，"],[154.647,"四维上下虚空，"],[156.559,"可思量不？"],[158.246,"不也，"],[159.361,"世尊！"],[160.686,"须菩提！"],[162.297,"菩萨无住相布施，"],[164.285,"福德亦复如是不可思量。"],[167.207,"须菩提！"],[168.819,"菩萨但应如所教住。"]]],["如理实见分第五",171.96,[[172.07,"须菩提。"],[173.662,"于意云何？"],[175.394,"可以身相见如来不？"],[178.059,"不也，"],[178.978,"世尊，"],[179.837,"不可以身相得见如来。"],[182.984,"何以故？"],[184.671,"如来所说身相，"],[186.358,"即非身相。"],[188.15,"佛告须菩提："],[189.716,"凡所有相，"],[191.177,"皆是虚妄。"],[192.849,"若见诸相非相，"],[194.611,"即见如来。"]]],["正信希有分第六",196.776,[[196.886,"须菩提白佛言："],[198.995,"世尊！"],[200.345,"颇有众生，"],[201.746,"得闻如是言说章句，"],[203.884,"生实信不？"],[205.737,"佛告须菩提："],[207.393,"莫作是说。"],[209.05,"如来灭后，"],[210.255,"后五百岁，"],[211.384,"有持戒修福者，"],[213.101,"于此章句能生信心，"],[215.15,"以此为实，"],[216.475,"当知是人不于一佛、二佛、三四五佛而种善根，"],[221.55,"已于无量千万佛所种诸善根，"],[224.698,"闻是章句，"],[226.023,"乃至一念生净信者，"],[228.006,"须菩提！"],[229.557,"如来悉知悉见，"],[231.228,"是诸众生得如是无量福德。"],[234.677,"何以故？"],[236.364,"是诸众生无复我相、人相、众生相、寿者相。"],[242.539,"无法相，"],[243.638,"亦无非法相。"],[245.626,"何以故？"],[247.313,"是诸众生若心取相，"],[249.602,"则为著我、人、众生、寿者。"],[254.15,"若取法相，"],[255.415,"即著我、人、众生、寿者。"],[259.828,"何以故？"],[261.515,"若取非法相，"],[263.021,"即著我、人、众生、寿者。"],[267.313,"是故不应取法，"],[269.12,"不应取非法。"],[271.018,"以是义故，"],[272.237,"如来常说："],[273.518,"汝等比丘，"],[274.722,"知我说法，"],[275.897,"如筏喻者，"],[277.102,"法尚应舍，"],[278.337,"何况非法。"]]],["无得无说分第七",280.44,[[280.55,"须菩提！"],[282.172,"于意云何？"],[283.904,"如来得阿耨多罗三藐三菩提耶？"],[287.94,"如来有所说法耶？"],[290.244,"须菩提言："],[291.72,"如我解佛所说义，"],[293.467,"无有定法，"],[294.732,"名阿耨多罗三藐三菩提，"],[297.277,"亦无有定法，"],[298.738,"如来可说。"],[300.32,"何以故？"],[302.006,"如来所说法。"],[304.009,"皆不可取、不可说；"],[306.027,"非法，"],[306.991,"非非法。"],[308.557,"所以者何？"],[310.44,"一切贤圣，"],[311.765,"皆以无为法而有差别。"]]],["依法出生分第八",315.12,[[315.23,"须菩提！"],[316.852,"于意云何？"],[318.584,"若人满三千大千世界七宝以用布施，"],[322.469,"是人所得福德，"],[324.231,"宁为多不？"],[325.903,"须菩提言："],[327.274,"甚多，"],[328.283,"世尊！"],[329.638,"何以故？"],[331.325,"是福德即非福德性，"],[333.388,"是故如来说福德多。"],[336.039,"若复有人，"],[337.259,"于此经中受持，"],[339.472,"乃至四句偈等，"],[341.129,"为他人说，"],[342.243,"其福胜彼。"],[344.051,"何以故？"],[345.737,"须菩提！"],[347.349,"一切诸佛，"],[348.644,"及诸佛阿耨多罗三藐三菩提法，"],[352.033,"皆从此经出。"],[354.216,"须菩提！"],[355.828,"所谓佛法者，"],[357.334,"即非佛法，"],[358.659,"是名佛法。"]]],["一相无相分第九",360.72,[[360.83,"须菩提！"],[362.452,"于意云何？"],[364.184,"须陀洹能作是念："],[366.337,"我得须陀洹果不？"],[368.853,"须菩提言："],[370.238,"不也，"],[371.277,"世尊！"],[372.618,"何以故？"],[374.304,"须陀洹名为入流，"],[376.337,"而无所入；"],[377.753,"不入色、声、香、味、触、法，"],[382.091,"是名须陀洹。"],[384.244,"须菩提！"],[385.856,"于意云何？"],[387.587,"斯陀含能作是念："],[389.621,"我得斯陀含果不？"],[392.136,"须菩提言："],[393.521,"不也，"],[394.56,"世尊！"],[395.901,"何以故？"],[397.587,"斯陀含名一往来，"],[399.606,"而实无往来，"],[401.172,"是名斯陀含。"],[403.25,"须菩提！"],[404.862,"于意云何？"],[406.594,"阿那含能作是念："],[408.642,"我得阿那含果不？"],[411.172,"须菩提言："],[412.557,"不也，"],[413.597,"世尊！"],[414.937,"何以故？"],[416.624,"阿那含名为不来，"],[418.28,"而实无不来，"],[419.636,"是故名阿那含。"],[421.895,"须菩提！"],[423.506,"于意云何？"],[425.238,"阿罗汉能作是念："],[427.346,"我得阿罗汉道不？"],[429.846,"须菩提言："],[431.232,"不也，"],[432.271,"世尊！"],[433.612,"何以故？"],[435.298,"实无有法名阿罗汉。"],[438.039,"世尊！"],[439.455,"若阿罗汉作是念："],[441.428,"我得阿罗汉道即为著我、人、众生、寿者。"],[447.331,"世尊！"],[448.747,"佛说我得无诤三昧，"],[450.976,"人中最为第一，"],[452.482,"是第一离欲阿罗汉。"],[454.982,"世尊！"],[456.398,"我不作是念："],[457.844,"我是离欲阿罗汉。"],[460.057,"世尊！"],[461.473,"我若作是念："],[463.084,"我得阿罗汉道。"],[465.253,"世尊则不说须菩提是乐阿兰那行者。"],[469.41,"以须菩提实无所行，"],[471.578,"而名须菩提，"],[473.069,"是乐阿兰那行。"]]],["庄严净土分第十",475.608,[[475.718,"佛告须菩提："],[477.525,"于意云何？"],[479.448,"如来昔在燃灯佛所，"],[481.632,"于法有所得不？"],[483.846,"不也，"],[484.96,"世尊！"],[486.286,"如来在燃灯佛所，"],[488.168,"于法实无所得。"],[490.472,"须菩提！"],[492.084,"于意云何？"],[493.816,"菩萨庄严佛土不？"],[496.466,"不也，"],[497.581,"世尊！"],[498.906,"何以故？"],[500.593,"庄严佛土者，"],[502.084,"即非庄严，"],[503.545,"是名庄严。"],[505.442,"是故，"],[506.557,"须菩提！"],[508.018,"诸菩萨摩诃萨，"],[509.674,"应如是生清净心，"],[511.572,"不应住色生心，"],[513.319,"不应住声、香、味、触、法生心，"],[517.536,"应无所住而生其心。"],[520.232,"须菩提！"],[521.843,"譬如有人，"],[523.138,"身如须弥山王，"],[525.247,"于意云何？"],[527.159,"是身为大不？"],[529.283,"须菩提言："],[530.713,"甚大，"],[531.722,"世尊！"],[533.078,"何以故？"],[534.765,"佛说非身，"],[536.105,"是名大身。"]]],["无为福胜分第十一",538.128,[[538.238,"须菩提！"],[539.86,"如恒河中所有沙数，"],[542.255,"如是沙等恒河，"],[544.062,"于意云何？"],[546.005,"是诸恒河沙，"],[547.887,"宁为多不？"],[549.574,"须菩提言："],[550.944,"甚多，"],[551.953,"世尊！"],[553.309,"但诸恒河，"],[554.664,"尚多无数，"],[555.914,"何况其沙。"],[557.691,"须菩提！"],[559.303,"我今实言告汝："],[561.035,"若有善男子、善女人，"],[563.685,"以七宝满尔所恒河沙数三千大千世界，"],[568.143,"以用布施，"],[569.212,"得福多不？"],[570.839,"须菩提言："],[572.209,"甚多，"],[573.218,"世尊！"],[574.574,"佛告须菩提："],[576.215,"若善男子、善女人，"],[578.625,"于此经中，"],[579.965,"乃至受持四句偈等，"],[582.209,"为他人说，"],[583.459,"而此福德，"],[584.589,"胜前福德。"]]],["尊重正教分第十二",586.92,[[587.03,"复次，"],[588.039,"须菩提！"],[589.495,"随说是经，"],[590.76,"乃至四句偈等，"],[592.372,"当知此处，"],[593.562,"一切世间，"],[595.007,"天、人、阿修罗，"],[597.342,"皆应供养，"],[598.682,"如佛塔庙。"],[600.55,"何况有人，"],[601.95,"尽能受持读诵。"],[604.194,"须菩提！"],[605.806,"当知是人成就最上第一希有之法，"],[609.104,"若是经典所在之处，"],[611.182,"即为有佛，"],[612.417,"若尊重弟子。"]]],["如法受持分第十三",614.808,[[614.918,"尔时，"],[615.822,"须菩提白佛言："],[617.87,"世尊！"],[619.206,"当何名此经？"],[621.329,"我等云何奉持？"],[623.769,"佛告须菩提："],[625.365,"是经名为金刚般若波罗蜜，"],[628.257,"以是名字，"],[629.522,"汝当奉持。"],[631.329,"所以者何？"],[633.212,"须菩提！"],[634.823,"佛说般若波罗蜜，"],[636.63,"即非般若波罗蜜。"],[639.025,"是名般若波罗蜜。"],[641.359,"须菩提！"],[642.971,"于意云何？"],[644.703,"如来有所说法不？"],[647.097,"须菩提白佛言："],[649.206,"世尊！"],[650.546,"如来无所说。"],[652.429,"须菩提！"],[654.04,"于意云何？"],[655.772,"三千大千世界所有微尘，"],[658.799,"是为多不？"],[660.546,"须菩提言："],[661.916,"甚多，"],[662.925,"世尊！"],[664.281,"须菩提！"],[665.892,"诸微尘，"],[667.007,"如来说非微尘，"],[668.709,"是名微尘。"],[670.41,"如来说："],[671.269,"世界，"],[672.022,"非世界，"],[673.016,"是名世界。"],[674.748,"须菩提！"],[676.359,"于意云何？"],[678.091,"可以三十二相见如来不？"],[681.239,"不也，"],[682.353,"世尊！"],[683.679,"不可以三十二相得见如来。"],[686.962,"何以故？"],[688.648,"如来说："],[689.763,"三十二相，"],[690.938,"即是非相，"],[692.218,"是名三十二相。"],[694.356,"须菩提！"],[695.968,"若有善男子、善女人，"],[698.648,"以恒河沙等身命布施；"],[701.45,"若复有人，"],[702.579,"于此经中，"],[703.889,"乃至受持四句偈等，"],[706.148,"为他人说，"],[707.263,"其福甚多！"]]],["离相寂灭分第十四",709.608,[[709.718,"尔时，"],[710.622,"须菩提闻说是经，"],[712.429,"深解义趣，"],[713.679,"涕泪悲泣，"],[715.004,"而白佛言："],[716.405,"希有世尊！"],[718.343,"佛说如是甚深经典，"],[720.918,"我从昔来所得慧眼，"],[723.087,"未曾得闻如是之经。"],[725.692,"世尊！"],[727.108,"若复有人，"],[728.448,"得闻是经，"],[729.849,"信心清净，"],[731.204,"则生实相，"],[732.53,"当知是人，"],[733.75,"成就第一希有功德。"],[736.686,"世尊！"],[738.102,"是实相者，"],[739.382,"则是非相，"],[740.617,"是故如来说名实相。"],[743.238,"世尊！"],[744.653,"我今得闻如是经典，"],[746.686,"信解受持，"],[747.966,"不足为难；"],[749.262,"若当来世，"],[750.406,"后五百岁，"],[751.521,"其有众生，"],[752.786,"得闻是经，"],[754.021,"信解受持，"],[755.346,"是人则为第一希有。"],[757.982,"何以故？"],[759.668,"此人无我相、无人相、无众生相、无寿者相。"],[765.376,"所以者何？"],[767.259,"我相，"],[768.177,"即是非相；"],[769.608,"人相、众生相、寿者相，"],[772.665,"即是非相。"],[774.533,"何以故？"],[776.219,"离一切诸相，"],[777.891,"则名诸佛。"],[779.668,"佛告须菩提："],[781.325,"如是，"],[782.334,"如是！"],[783.584,"若复有人，"],[784.894,"得闻是经，"],[786.325,"不惊、不怖、不畏，"],[788.554,"当知是人，"],[789.834,"甚为希有。"],[791.611,"何以故？"],[793.298,"须菩提！"],[794.909,"如来说："],[795.963,"第一波罗蜜，"],[797.048,"即非第一波罗蜜，"],[798.795,"是名第一波罗蜜。"],[800.979,"须菩提！"],[802.59,"忍辱波罗蜜，"],[804.171,"如来说非忍辱波罗蜜。"],[807.213,"是名忍辱波罗密。"],[809.834,"何以故？"],[811.521,"须菩提！"],[813.132,"如我昔为歌利王割截身体，"],[815.873,"我于尔时，"],[817.274,"无我相、无人相、无众生相、无寿者相。"],[822.454,"何以故？"],[824.141,"我于往昔，"],[825.301,"节节支解时，"],[826.897,"若有我相、人相、众生相、寿者相，"],[831.31,"应生瞋恨。"],[833.268,"须菩提！"],[834.879,"又念过去，"],[836.189,"于五百世，"],[837.424,"作忍辱仙人，"],[839.111,"于尔所世，"],[840.421,"无我相、无人相、无众生相、无寿者相。"],[845.662,"是故须菩提！"],[847.756,"菩萨应离一切相，"],[849.879,"发阿耨多罗三藐三菩提心。"],[853.177,"不应住色生心，"],[854.954,"不应住声、香、味、触、法生心，"],[859.201,"应生无所住心。"],[861.626,"若心有住，"],[862.951,"则为非住。"],[864.698,"是故佛说："],[865.798,"菩萨心不应住色布施。"],[868.674,"须菩提！"],[870.286,"菩萨为利益一切众生故，"],[873.072,"应如是布施。"],[875.0,"如来说："],[875.858,"一切诸相，"],[877.183,"即是非相。"],[879.006,"又说："],[879.774,"一切众生，"],[881.174,"即非众生。"],[883.057,"须菩提！"],[884.668,"如来是真语者、实语者、如语者、不诳语者、不异语者。"],[891.039,"须菩提！"],[892.65,"如来所得法，"],[894.036,"此法无实无虚。"],[896.43,"须菩提！"],[898.042,"若菩萨心住于法而行布施，"],[901.114,"如人入暗，"],[902.259,"则无所见；"],[903.719,"若菩萨心不住法而行布施，"],[906.566,"如人有目，"],[907.71,"日光明照，"],[908.945,"见种种色。"],[910.933,"须菩提！"],[912.545,"当来之世，"],[913.825,"若有善男子、善女人，"],[916.506,"能于此经，"],[917.71,"受持读诵，"],[919.006,"则为如来，"],[920.135,"以佛智慧，"],[921.385,"悉知是人，"],[922.665,"悉见是人，"],[923.885,"皆得成就无量无边功德。"]]],["持经功德分第十五",927.432,[[927.542,"须菩提！"],[929.164,"若有善男子、善女人，"],[931.89,"初日分以恒河沙等身布施，"],[934.872,"中日分复以恒河沙等身布施，"],[938.004,"后日分亦以恒河沙等身布施，"],[941.122,"如是无量百千万亿劫，"],[943.501,"以身布施；"],[944.887,"若复有人，"],[945.986,"闻此经典，"],[947.281,"信心不逆，"],[948.436,"其福胜彼，"],[949.64,"何况书写、受持、读诵、为人解说。"],[954.595,"须菩提！"],[956.207,"以要言之，"],[957.487,"是经有不可思议、不可称量、无边功德。"],[962.336,"如来为发大乘者说，"],[964.324,"为发最上乘者说。"],[966.93,"若有人能受持读诵，"],[968.918,"广为人说，"],[970.092,"如来悉知是人，"],[971.719,"悉见是人，"],[972.939,"皆得成就不可量、不可称、无有边、不可思议功德。"],[978.646,"如是人等，"],[979.972,"则为荷担如来阿耨多罗三藐三菩提。"],[984.219,"何以故？"],[985.905,"须菩提！"],[987.517,"若乐小法者，"],[988.933,"著我见、人见、众生见、寿者见，"],[992.924,"则于此经不能听受、读诵，"],[995.785,"为人解说。"],[997.653,"须菩提！"],[999.264,"在在处处，"],[1000.604,"若有此经，"],[1001.794,"一切世间，"],[1003.195,"天、人、阿修罗，"],[1005.393,"所应供养；"],[1006.779,"当知此处，"],[1007.969,"则为是塔，"],[1009.234,"皆应恭敬，"],[1010.499,"作礼围绕，"],[1011.764,"以诸华香而散其处。"]]],["能净业障分第十六",1015.128,[[1015.238,"复次，"],[1016.247,"须菩提！"],[1017.703,"善男子、善女人，"],[1019.977,"受持读诵此经，"],[1021.935,"若为人轻贱，"],[1023.351,"是人先世罪业，"],[1025.143,"应堕恶道，"],[1026.438,"以今世人轻贱故，"],[1028.471,"先世罪业则为消灭，"],[1030.64,"当得阿耨多罗三藐三菩提。"],[1033.878,"须菩提！"],[1035.489,"我念过去无量阿僧祇劫，"],[1038.17,"于燃灯佛前，"],[1039.586,"得值八百四千万亿那由他诸佛，"],[1043.005,"悉皆供养承事，"],[1044.676,"无空过者；"],[1045.971,"若复有人，"],[1047.116,"于后末世，"],[1048.411,"能受持读诵此经，"],[1050.369,"所得功德，"],[1051.619,"于我所供养诸佛功德，"],[1053.873,"百分不及一，"],[1055.153,"千万亿分、乃至算数譬喻所不能及。"],[1059.716,"须菩提！"],[1061.327,"若善男子，"],[1062.788,"善女人，"],[1064.023,"于后末世，"],[1065.288,"有受持读诵此经，"],[1067.321,"所得功德，"],[1068.526,"我若具说者，"],[1069.927,"或有人闻，"],[1071.117,"心则狂乱，"],[1072.532,"狐疑不信。"],[1074.37,"须菩提！"],[1075.981,"当知是经义不可思议，"],[1078.089,"果报亦不可思议！"]]],["究竟无我分第十七",1080.744,[[1080.854,"尔时，"],[1081.758,"须菩提白佛言："],[1083.806,"世尊！"],[1085.142,"善男子、善女人，"],[1087.596,"发阿耨多罗三藐三菩提心，"],[1090.699,"云何应住？"],[1092.536,"云何降伏其心？"],[1094.886,"佛告须菩提："],[1096.557,"善男子、善女人，"],[1098.816,"发阿耨多罗三藐三菩提心者，"],[1101.949,"当生如是心："],[1103.575,"我应灭度一切众生。"],[1106.422,"灭度一切众生已，"],[1108.53,"而无有一众生实灭度者。"],[1111.527,"何以故？"],[1113.214,"须菩提！"],[1114.825,"若菩萨有我相、人相、众生相、寿者相，"],[1119.855,"则非菩萨。"],[1121.648,"所以者何？"],[1123.53,"须菩提！"],[1125.142,"实无有法，"],[1126.527,"发阿耨多罗三藐三菩提心者。"],[1130.081,"须菩提！"],[1131.693,"于意云何？"],[1133.425,"如来于燃灯佛所，"],[1135.337,"有法得阿耨多罗三藐三菩提不？"],[1139.148,"不也，"],[1140.262,"世尊！"],[1141.587,"如我解佛所说义，"],[1143.41,"佛于燃灯佛所，"],[1145.187,"无有法得阿耨多罗三藐三菩提。"],[1148.816,"佛言："],[1149.795,"如是，"],[1150.834,"如是！"],[1152.115,"须菩提！"],[1153.726,"实无有法，"],[1155.096,"如来得阿耨多罗三藐三菩提。"],[1158.53,"须菩提！"],[1160.142,"若有法，"],[1161.211,"如来得阿耨多罗三藐三菩提者，"],[1164.238,"燃灯佛则不与我授记："],[1166.648,"汝于来世，"],[1167.822,"当得作佛，"],[1169.012,"号释迦牟尼。"],[1171.256,"以实无有法得阿耨多罗三藐三菩提，"],[1174.886,"是故燃灯佛与我授记，"],[1177.25,"作是言："],[1178.485,"汝于来世，"],[1179.705,"当得作佛，"],[1180.834,"号释迦牟尼。"],[1183.018,"何以故？"],[1184.705,"如来者，"],[1185.624,"即诸法如义。"],[1187.627,"若有人言："],[1189.057,"如来得阿耨多罗三藐三菩提。"],[1192.476,"须菩提！"],[1194.087,"实无有法，"],[1195.473,"佛得阿耨多罗三藐三菩提。"],[1198.846,"须菩提！"],[1200.458,"如来所得阿耨多罗三藐三菩提，"],[1203.831,"于是中无实无虚。"],[1206.286,"是故如来说："],[1207.717,"一切法皆是佛法。"],[1210.307,"须菩提！"],[1211.919,"所言一切法者，"],[1213.726,"即非一切法，"],[1215.307,"是故名一切法。"],[1217.642,"须菩提！"],[1219.253,"譬如人身长大。"],[1221.618,"须菩提言："],[1223.154,"世尊！"],[1224.494,"如来说："],[1225.518,"人身长大，"],[1226.858,"则为非大身，"],[1228.289,"是名大身。"],[1230.036,"须菩提！"],[1231.648,"菩萨亦如是。"],[1233.545,"若作是言："],[1234.931,"我当灭度无量众生，"],[1237.099,"则不名菩萨。"],[1239.163,"何以故？"],[1240.849,"须菩提！"],[1242.461,"实无有法名为菩萨。"],[1245.262,"是故佛说一切法，"],[1247.28,"无我、无人、无众生、无寿者。"],[1251.874,"须菩提！"],[1253.485,"若菩萨作是言："],[1255.443,"我当庄严佛土，"],[1257.13,"是不名菩萨。"],[1259.133,"何以故？"],[1260.819,"如来说："],[1261.828,"庄严佛土者，"],[1263.319,"即非庄严，"],[1264.765,"是名庄严。"],[1266.663,"须菩提！"],[1268.274,"若菩萨通达无我、法者，"],[1271.121,"如来说名真是菩萨。"]]],["一体同观分第十八",1274.304,[[1274.414,"须菩提！"],[1276.036,"于意云何？"],[1277.768,"如来有肉眼不？"],[1280.102,"如是，"],[1281.141,"世尊！"],[1282.452,"如来有肉眼。"],[1284.485,"须菩提！"],[1286.096,"于意云何？"],[1287.828,"如来有天眼不？"],[1290.178,"如是，"],[1291.217,"世尊！"],[1292.527,"如来有天眼。"],[1294.44,"须菩提！"],[1296.051,"于意云何？"],[1297.783,"如来有慧眼不？"],[1300.102,"如是，"],[1301.141,"世尊！"],[1302.452,"如来有慧眼。"],[1304.47,"须菩提！"],[1306.081,"于意云何？"],[1307.813,"如来有法眼不？"],[1310.162,"如是，"],[1311.202,"世尊！"],[1312.512,"如来有法眼。"],[1314.379,"须菩提！"],[1315.991,"于意云何？"],[1317.723,"如来有佛眼不？"],[1320.042,"如是，"],[1321.081,"世尊！"],[1322.391,"如来有佛眼。"],[1324.334,"须菩提！"],[1325.946,"于意云何？"],[1327.678,"如恒河中所有沙，"],[1329.741,"佛说是沙不？"],[1331.653,"如是，"],[1332.693,"世尊！"],[1334.003,"如来说是沙。"],[1335.75,"须菩提！"],[1337.361,"于意云何？"],[1339.093,"如一恒河中所有沙，"],[1341.307,"有如是沙等恒河，"],[1343.19,"是诸恒河所有沙数，"],[1345.524,"佛世界如是，"],[1347.12,"宁为多不？"],[1348.837,"甚多，"],[1349.937,"世尊。"],[1351.217,"佛告须菩提："],[1352.918,"尔所国土中，"],[1354.409,"所有众生，"],[1355.765,"若干种心，"],[1357.12,"如来悉知。"],[1358.897,"何以故？"],[1360.584,"如来说："],[1361.563,"诸心皆为非心，"],[1363.235,"是名为心。"],[1364.952,"所以者何？"],[1366.834,"须菩提！"],[1368.446,"过去心不可得，"],[1369.906,"现在心不可得，"],[1371.458,"未来心不可得。"]]],["法界通化分第十九",1374.048,[[1374.158,"须菩提！"],[1375.78,"于意云何？"],[1377.512,"若有人满三千大千世界七宝，"],[1380.976,"以用布施，"],[1382.181,"是人以是因缘，"],[1383.897,"得福多不？"],[1385.584,"如是，"],[1386.623,"世尊！"],[1387.934,"此人以是因缘，"],[1389.741,"得福甚多。"],[1391.563,"须菩提！"],[1393.175,"若福德有实，"],[1394.756,"如来不说得福德多；"],[1396.759,"以福德无故，"],[1398.22,"如来说得福德多。"]]],["离色离相分第二十",1400.832,[[1400.942,"须菩提！"],[1402.564,"于意云何？"],[1404.296,"佛可以具足色身见不？"],[1407.534,"不也，"],[1408.648,"世尊！"],[1409.974,"如来不应以具足色身见。"],[1413.166,"何以故？"],[1414.853,"如来说："],[1415.832,"具足色身，"],[1417.157,"即非具足色身，"],[1419.01,"是名具足色身。"],[1421.419,"须菩提！"],[1423.031,"于意云何？"],[1424.763,"如来可以具足诸相见不？"],[1427.925,"不也，"],[1429.04,"世尊！"],[1430.365,"如来不应以具足诸相见。"],[1433.498,"何以故？"],[1435.184,"如来说："],[1436.088,"诸相具足，"],[1437.413,"即非具足。"],[1439.462,"是名诸相具足。"]]],["非说所说分第二十一",1442.136,[[1442.246,"须菩提！"],[1443.868,"汝勿谓如来作是念："],[1446.278,"我当有所说法。"],[1448.311,"莫作是念。"],[1450.208,"何以故？"],[1451.895,"若人言："],[1453.07,"如来有所说法，"],[1454.576,"即为谤佛，"],[1455.871,"不能解我所说故。"],[1458.16,"须菩提！"],[1459.772,"说法者，"],[1460.796,"无法可说，"],[1462.0,"是名说法。"],[1463.717,"尔时，"],[1464.591,"慧命须菩提白佛言："],[1467.121,"世尊！"],[1468.446,"颇有众生，"],[1469.847,"于未来世，"],[1471.052,"闻说是法，"],[1472.362,"生信心不？"],[1474.079,"佛言："],[1475.193,"须菩提！"],[1476.775,"彼非众生，"],[1478.025,"非不众生。"],[1479.757,"何以故？"],[1481.443,"须菩提！"],[1483.055,"众生众生者，"],[1484.621,"如来说非众生，"],[1486.263,"是名众生。"]]],["无法可得分第二十二",1488.504,[[1488.614,"须菩提白佛言："],[1490.723,"世尊！"],[1492.073,"佛得阿耨多罗三藐三菩提。"],[1495.447,"为无所得耶？"],[1497.631,"佛言："],[1498.594,"如是，"],[1499.634,"如是。"],[1500.899,"须菩提！"],[1502.51,"我于阿耨多罗三藐三菩提乃至无有少法可得，"],[1507.028,"是名阿耨多罗三藐三菩提。"]]],["净心行善分第二十三",1510.608,[[1510.718,"复次，"],[1511.727,"须菩提！"],[1513.183,"是法平等，"],[1514.554,"无有高下，"],[1515.744,"是名阿耨多罗三藐三菩提；"],[1518.5,"以无我、无人、无众生、无寿者，"],[1522.46,"修一切善法，"],[1524.012,"则得阿耨多罗三藐三菩提。"],[1527.4,"须菩提！"],[1529.012,"所言善法者，"],[1530.578,"如来说即非善法，"],[1532.415,"是名善法。"]]],["福智无比分第二十四",1534.512,[[1534.622,"须菩提！"],[1536.244,"若三千大千世界中，"],[1538.292,"所有诸须弥山王，"],[1540.265,"如是等七宝聚，"],[1541.937,"有人持用布施；"],[1543.654,"若人以此般若波罗蜜经，"],[1546.47,"乃至四句偈等，"],[1548.096,"受持读诵，"],[1549.316,"为他人说，"],[1550.536,"于前福德百分不及一，"],[1552.765,"百千万亿分、乃至算数譬喻所不能及。"]]],["化无所化分第二十五",1557.696,[[1557.806,"须菩提！"],[1559.428,"于意云何？"],[1561.16,"汝等勿谓如来作是念："],[1563.57,"我当度众生。"],[1565.573,"须菩提！"],[1567.184,"莫作是念。"],[1569.082,"何以故？"],[1570.768,"实无有众生如来度者。"],[1573.841,"若有众生如来度者，"],[1575.889,"如来则有我、人、众生、寿者。"],[1580.573,"须菩提！"],[1582.184,"如来说："],[1583.208,"有我者，"],[1584.187,"则非有我，"],[1585.588,"而凡夫之人以为有我。"],[1588.554,"须菩提！"],[1590.166,"凡夫者，"],[1591.175,"如来说则非凡夫，"],[1593.027,"是名凡夫。"]]],["法身非相分第二十六",1595.184,[[1595.294,"须菩提！"],[1596.916,"于意云何？"],[1598.648,"可以三十二相观如来不？"],[1601.78,"须菩提言："],[1603.362,"如是！"],[1604.597,"如是！"],[1606.058,"以三十二相观如来。"],[1608.663,"佛言："],[1609.777,"须菩提！"],[1611.359,"若以三十二相观如来者，"],[1613.919,"转轮圣王则是如来。"],[1616.6,"须菩提白佛言："],[1618.708,"世尊！"],[1620.048,"如我解佛所说义。"],[1622.368,"不应以三十二相观如来。"],[1625.455,"尔时，"],[1626.389,"世尊而说偈言："],[1628.241,"若以色见我，"],[1629.612,"以音聲求我，"],[1631.163,"是人行邪道，"],[1632.774,"不能见如来。"]]],["无断无灭分第二十七",1635.216,[[1635.326,"须菩提！"],[1636.948,"汝若作是念："],[1638.499,"如来不以具足相故，"],[1640.713,"得阿耨多罗三藐三菩提。"],[1643.755,"须菩提！"],[1645.367,"莫作是念："],[1646.827,"如来不以具足相故，"],[1649.041,"得阿耨多罗三藐三菩提。"],[1652.114,"须菩提！"],[1653.725,"汝若作是念，"],[1655.427,"发阿耨多罗三藐三菩提心者，"],[1658.469,"说诸法断灭。"],[1660.532,"莫作是念！"],[1662.58,"何以故？"],[1664.267,"发阿耨多罗三藐三菩提心者。"],[1668.093,"于法不说断灭相。"]]],["不受不贪分第二十八",1670.784,[[1670.894,"须菩提！"],[1672.516,"若菩萨以满恒河沙等世界七宝持用布施；"],[1677.109,"若复有人，"],[1678.254,"知一切法无我，"],[1680.136,"得成于忍，"],[1681.236,"此菩萨胜前菩萨所得功德。"],[1684.549,"何以故？"],[1686.236,"须菩提！"],[1687.847,"以诸菩萨不受福德故。"],[1690.648,"须菩提白佛言："],[1692.757,"世尊！"],[1694.097,"云何菩萨不受福德？"],[1696.778,"须菩提！"],[1698.389,"菩萨所作福德，"],[1700.197,"不应贪著。"],[1701.898,"是故说不受福德。"]]],["威仪寂静分第二十九",1704.816,[[1704.926,"须菩提！"],[1706.548,"若有人言："],[1707.873,"如来若来若去，"],[1709.56,"若坐若卧，"],[1710.78,"是人不解我所说义。"],[1713.22,"何以故？"],[1714.906,"如来者，"],[1715.825,"无所从来，"],[1717.105,"亦无所去，"],[1718.566,"故名如来。"]]],["一合理相分第三十",1720.728,[[1720.838,"须菩提！"],[1722.46,"若善男子、善女人，"],[1724.96,"以三千大千世界碎为微尘，"],[1727.987,"于意云何？"],[1729.99,"是微尘众宁为多不？"],[1732.957,"须菩提言甚多，"],[1734.99,"世尊！"],[1736.3,"何以故？"],[1737.987,"若是微尘众实有者，"],[1740.156,"佛则不说是微尘众。"],[1742.686,"所以者何？"],[1744.568,"佛说微尘众，"],[1746.044,"则非微尘众，"],[1747.52,"是名微尘众。"],[1749.583,"世尊！"],[1750.999,"如来所说三千大千世界，"],[1753.65,"则非世界，"],[1754.839,"是名世界。"],[1756.541,"何以故？"],[1758.228,"若世界实有者，"],[1759.9,"则是一合相。"],[1761.797,"如来说一合相，"],[1763.349,"则非一合相，"],[1764.749,"是名一合相。"],[1766.692,"须菩提！"],[1768.303,"一合相者，"],[1769.583,"则是不可说；"],[1771.029,"但凡夫之人贪著其事。"]]],["知见不生分第三十一",1774.416,[[1774.526,"须菩提！"],[1776.148,"若人言："],[1777.172,"佛说我见、人见、众生见、寿者见。"],[1782.262,"须菩提！"],[1783.874,"于意云何？"],[1785.606,"是人解我所说义不？"],[1788.407,"不也，"],[1789.521,"世尊！"],[1790.847,"是人不解如来所说义。"],[1793.497,"何以故？"],[1795.184,"世尊说我见、人见、众生见、寿者见，"],[1799.793,"即非我见、人见、众生见、寿者见，"],[1803.979,"是名我见、人见、众生见、寿者见。"],[1808.829,"须菩提！"],[1810.44,"发阿耨多罗三藐三菩提心者，"],[1813.543,"于一切法，"],[1814.838,"应如是知，"],[1816.238,"如是见，"],[1817.127,"如是信解，"],[1818.437,"不生法相。"],[1820.184,"须菩提！"],[1821.796,"所言法相者，"],[1823.317,"如来说即非法相，"],[1825.169,"是名法相。"]]],["应化非真分第三十二",1827.24,[[1827.35,"须菩提！"],[1828.972,"若有人以满无量阿僧祇世界七宝，"],[1832.541,"持用布施；"],[1833.927,"若有善男子、善女人，"],[1836.427,"发菩提心者，"],[1837.933,"持于此经，"],[1839.288,"乃至四句偈等，"],[1840.915,"受持读诵，"],[1842.18,"为人演说，"],[1843.324,"其福胜彼。"],[1845.117,"云何为人演说，"],[1846.909,"不取于相，"],[1848.294,"如如不动。"],[1849.891,"何以故？"],[1851.577,"一切有为法，"],[1853.098,"如梦幻泡影，"],[1854.876,"如露亦如电，"],[1856.427,"应作如是观。"],[1858.55,"佛说是经已，"],[1860.041,"长老须菩提及诸比丘、比丘尼、优婆塞、优婆夷、一切世间天、人、阿修罗，"],[1868.52,"闻佛所说，"],[1869.845,"皆大欢喜，"],[1871.05,"信受奉行。"]]]]</script>
+<div id="seatBar" class="tray"><button id="stand">起身</button><button id="sitView">看佛前</button><button id="choose">选座</button><button id="bow">礼佛</button><button class="accent" id="chant">诵经</button></div>
+<script id="recitation" type="text/plain"></script>
+<div id="actDock" class="tray"><button id="actBack">‹ 返回</button><button id="reading" aria-controls="story"><strong id="actName"></strong><small id="actHelp"></small></button><button id="actNow" class="accent"></button></div>
+<div id="story" hidden></div>
+<button id="useNearby" aria-live="polite" hidden></button><button id="restore" aria-label="显示界面">显示界面</button>
+<div id="toast" role="status" hidden></div><style>
+#status{position:fixed;inset:0;width:auto;max-width:none;transform:none;border:0;border-radius:0;padding:0;z-index:9999;display:flex;align-items:end;justify-content:start;pointer-events:auto;background:linear-gradient(0deg,#061e20f5,#0a26264a 54%,#15363010),url(view.jpg) 50% 50%/cover no-repeat #244c49;color:#fff8e8;box-shadow:none}
+#status>section{width:min(86vw,670px);margin:0 0 max(9vh,46px) 7vw;text-align:left;text-shadow:0 1px 5px #062821a8}
+#status h1{color:inherit;font:500 clamp(30px,5vw,64px)/1.35 "STKaiti","KaiTi",serif;letter-spacing:.05em;margin:14px 0 28px}
+#status small{letter-spacing:.28em;color:#ffe3af;font:16px "STSong",serif}
+#status progress{display:block;width:min(100%,420px);border:0;height:3px;background:#e6e2cd42;accent-color:#ffd692}
+#status progress::-webkit-progress-bar{background:#eee4ce30}
+#status progress::-webkit-progress-value{background:#f3cf90;transition:width .35s}
+#status #loadprogress{display:block;font:15px/1.8 system-ui,sans-serif;margin-top:12px;letter-spacing:.08em}
+#status [hidden]{display:none}
+#status button{margin-top:12px;color:#163730;background:#f9edd3;border-radius:6px;padding:8px 15px}
+</style><div id="status"><section><small>黄州　·　三维漫游</small><h1>安国寺与青云塔</h1><progress aria-label="载入场景" value="0" max="100"></progress><span id="loadprogress" role="status">正在准备三维场景…</span><button hidden onclick="location.reload()">重新载入</button></section></div>
+<script>window.loadFailed=()=>{const m=document.querySelector('#loadprogress');if(!m)return;m.textContent='载入未完成，请检查网络并使用支持 WebGL 2 的浏览器。';document.querySelector('#status button').hidden=false};window.addEventListener('error',()=>{if(document.querySelector('#status'))loadFailed()});</script>
+
+<dialog><button onclick="this.parentNode.close()" aria-label="关闭">×</button><h2>建模依据与范围</h2><p><a href="credits.html" target="_blank" rel="noopener">查看完整署名、许可与史料</a></p><p><strong>V21</strong>　文化导览各篇附出处及取景说明。北宋寺院、清代文保建筑、当代重建分开叙述。　供器造型、塔后步道、码头和对白均为艺术设计。《金刚般若波罗蜜经》采用鸠摩罗什译通行本三十二分正文，微软云健合成诵读。莲池泛舟、夜放孔明灯为虚拟体验，非现场活动。全景与俯视隐去外围林带，步行时可见。加宽天王殿，西壁为敦煌莫高窟<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Western_Pure_Land_Illustration,_Cave_220,_Mogao_Caves.jpg">第 220 窟南壁《西方净土变》</a>，东壁为<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_217_-_South_Wall_of_the_Main_Chamber_-_Lotus_Sutra_tableau_%28preaching_Buddha_with_Summit_of_Being_atop%3B_parable_of_the_Phantom_city_to_the_right%29.png">第 217 窟南壁《法华经变》</a>。两图为维基共享资源标示的公有领域二维原作复制影像，后者图源为普林斯顿大学唐氏中心。在此借景陈设。默认展示基于两幅原图的 AI 复色示意，缺损、人物、手势及衣纹等含推绘，不能作为原貌或原色依据。按 G 可对照原始影像。东西折返阶已补齐台面并在上层留出栏杆开口。抬高山门及大殿，增设高坛、庭中香炉、鱼缸和花坛。<a href="https://www.fjdh.cn/ffzt/fjhy/ahsy2013/10/120826299895.html" target="_blank">黄州安国寺旧殿记述</a>提及释迦与十八罗汉。大殿外观按本次提供的远、近两张照片调整，标高、开间和题刻为推拟。</p><p><strong>人物</strong>　近景重制僧侣与来客。头颈、双手与皮肤取材于 MakeHuman Team 的 <a href="https://www.makehumancommunity.org/about/license.html" target="_blank" rel="noopener">CC0 核心素材</a>，经形态混合、裁剪、重绑与材质调整。服饰和动作属艺术设计。周边地形、植被、水文与光景均为艺术推想。更多菜单可切换屏幕空间接触阴影，移动设备默认关闭。</p><p><strong>漫游与礼佛</strong>　按使用者提供的线索打开佛后通道。后门形式、院落、荷池、亭榭、步道及访客行为均属艺术推想。焚香、盘坐、合掌礼佛和《金刚经》三十二分全文合成诵读为体验设计。</p>
+<p>本场景展示黄州安国寺新、老两处院落与东南侧青云塔的关系。各视角均使用同一个模型。点选标注可前往对应视角。按 H 隐藏或显示界面，Esc 恢复。新寺的中轴从山门向大殿延伸，方向约为北偏东。</p>
+<p><strong>新寺</strong>　参考<a href="https://fo.ifeng.com/c/8Xv0IPNwfWd" target="_blank">寺方公开照片</a>、<a href="https://m.cnhubei.com/content/2025-02/02/content_18909631.html" target="_blank">极目新闻航拍</a>和<a href="https://www.chinavalue.net/article/2023/12/18/1959215.html" target="_blank">实地走访</a>，表现山门、西鼓楼、天王殿、高台大雄宝殿和临湖楼阁。夜景为艺术化模拟。</p>
+<p><strong>老寺</strong>　<a href="https://www.infzm.com/contents/279036" target="_blank">南方周末</a>记载黄墙及「安国禅林」匾额。结合<a href="https://fo.sina.com.cn/temple/2013-01-04/11055207.shtml" target="_blank">旧寺资料</a>和<a href="https://ausnznet.com/archive/zl.php?id=6877" target="_blank">游记</a>推建前殿、方院、长花园、厢房与后殿。各时期记述不完全一致，展示旧制，未确认每座建筑今天的存留情况。</p>
+<p><strong>青云塔</strong>　按<a href="https://www.fjdh.cn/wumin/2010/10/100734129741.html" target="_blank">勘察文章</a>取基底至刹顶约 39.8 米。56 个门位含 16 个实门，题刻、朴树和石纹为示意。</p>
+<p>场地参照 <a href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer" target="_blank">Esri World Imagery</a> 目视估算。院落间距、老寺落位、屋面、园林及岸线均有推定。大雄宝殿可入内，其他殿宇以外观展示为主。未覆盖城市街区或完整湖面，不作为工程测绘和修缮依据。</p><p><strong>内景与造像</strong>　中坛参照上海玉佛禅寺<a href="https://www.yufotemple.com/view/152" target="_blank">大雄宝殿</a>，依次为阿弥陀佛、释迦牟尼佛和药师佛。按 B 或在「更多」中同位切换单尊。两种陈设均为推演，未考定安国寺现殿。按现场线索设两侧四菩萨、佛后弥勒与后通道。山门敞廊四天王参考<a href="https://ishare.ifeng.com/c/s/v00291sNGWeDd656G5rPw--nguJpYRPcr--AD-_haiQ5ZJWycw__" target="_blank">玉佛禅寺实拍</a>。全部可见造像由 Blender 工程导出。中坛按<a href="https://photovaras.blogspot.com/2020/04/templo-del-buda-de-jade.html" target="_blank">现殿实拍</a>重新塑形，三尊共享参数化结构，分别托莲、法轮、宝塔。文殊借龙座观音坐姿，普贤另配改塑石象，地藏借罗汉坐姿，十八罗汉由七件母模变化而来。参照照片与制作依据见随附署名。</p>
+<p>Scan-the-World 的基础与增补网格经缩放、焊接、部分减面和镜像、法线及着色调整。场景及渲染图按 <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享，限非商业使用，须署名、注明修改并以相同方式共享。原作均非本寺现场扫描。基础文件保留的旧像在场景中隐藏。第九版增补门厅木作、柱头、莲华浮雕、莲座、材质与互动机位，均为艺术化复原。</p><ul><li><a href="https://doi.org/10.5281/zenodo.21171068" target="_blank" rel="noopener">Guardian King of the South and Buddhist Guardian King of the East at The Asian Art Museum, San Francisco</a></li><li><a href="https://doi.org/10.5281/zenodo.21243837" target="_blank" rel="noopener">Vaishravana, the Guardian King of the North at The Asian Art Museum, San Francisco</a></li><li><a href="https://doi.org/10.5281/zenodo.21527974" target="_blank" rel="noopener">Buddha Shakyamuni</a></li><li><a href="https://doi.org/10.5281/zenodo.21679675" target="_blank" rel="noopener">Standing Bodhisattva at The Guimet Museum, Paris</a></li><li><a href="https://doi.org/10.5281/zenodo.21414651" target="_blank" rel="noopener">Avalokiteshvara Bodhisattva in the Water-Moon Form (Shuiyue Guanyin)</a></li><li><a href="https://doi.org/10.5281/zenodo.21692902" target="_blank" rel="noopener">Luohan, British Museum</a></li><li><a href="https://doi.org/10.5281/zenodo.21678579" target="_blank" rel="noopener">Henan Budai Buddha, British Museum</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21215718">Guanyin on a Dragon Throne at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21487915">Puxian at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21527748">Guardian Lion at The Asian Art Museum, San Francisco</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21243685">Elephant and Obelisk in Rome, Italy</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21647801">Guardian Lion, Northern Qi Dynasty, at the Metropolitan Museum of Art, New York</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21647674">Luohan at The Royal Ontario Museum, Canada</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21680556">Luohan at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21671014">Monk at The Royal Ontario Museum, Canada</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21354289">Iron Luohan at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21243992">Seated Arhat at The Guimet Museum, Paris</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21648558">Luohan</a></li></ul></dialog>
+<dialog id="folio" aria-label="文化导览">
+<div id="sceneWindow"><div id="sceneLabel"><b>黄州</b><span></span></div></div>
+<div id="folioPaper">
+<div id="folioHead"><strong>文化导览</strong><button id="folioRefs" aria-label="查看本篇出处">出处</button><button id="contents" aria-expanded="false" aria-controls="chapterList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg>目录</button><button id="folioClose" aria-label="关闭文化导览，返回原处" title="返回原处（Esc）" autofocus>×</button></div>
+<div id="folioScroll" tabindex="0"><article id="readingPage" aria-live="polite"></article><div id="chapterList" hidden></div></div>
+<div id="folioFoot"><button id="previous">‹　上一篇</button><span id="chapterCount"></span><button id="following">下一篇　›</button></div>
+</div></dialog>
+<script type="application/json" id="playlist">[{"title":"晴庭 · 初晴","seconds":124.76,"db":0,"fade":4,"url":"assets/track0-4bacdaf804c5.mp3"},{"title":"晴庭 · 清风","seconds":124.96,"db":-0.3,"fade":4.45,"url":"assets/track1-d1234cb00077.mp3"},{"title":"南无阿弥陀佛","seconds":129.52,"db":-2.4,"fade":5.9,"url":"assets/track2-d170829764d7.mp3"},{"title":"金色回廊","seconds":129.6,"db":-2.5,"fade":5.25,"url":"assets/track3-2b3d3da56fc0.mp3"}]</script><script src="assets/walk-393ff28df5f0.js" onerror="loadFailed()"></script></body></html>
+
+
+
+
