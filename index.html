@@ -144,7 +144,7 @@ body:not(.seated) :is(#seatBar,#seatHud),.seated :is(#actDock,#story),.clean #se
 #shore{width:164px;flex-direction:column;align-items:stretch}
 #shore>button,#almanac,#snapHere,#composition,#lakeHint,#paddle{background:#102c27b8;backdrop-filter:blur(13px);border:1px solid #fff0cf47;box-shadow:0 3px 16px #131a172b;border-radius:15px}
 #shore>button{display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.08em;font-weight:bold;min-height:48px}
-#shore #explore{background:#92361fec;color:#fff9e6}
+
 #almanac{background:#112d279c;overflow:hidden;margin-top:4px;padding:6px;font-size:14px;text-shadow:0 1px 3px #102b22}
 #almanac button{background:transparent;color:inherit;text-shadow:inherit;padding:4px;min-height:39px;border-radius:8px;width:100%}
 #almanac #forecast{display:flex;position:static;justify-content:space-between;font-weight:bold;box-shadow:none;border:0;padding:4px}
@@ -197,6 +197,57 @@ body:not(.seated) :is(#seatBar,#seatHud),.seated :is(#actDock,#story),.clean #se
 @media(max-width:355px){#composition button,#composition select{font-size:13px;padding:3px}#composition select{max-width:35vw}}
 @media(min-width:661px) and (max-width:830px) and (min-height:521px){#pad{bottom:calc(var(--edge) + 72px)}}
 body:has(#status) :is(#shore,aside){pointer-events:none}
+
+/* 底栏直达与互动 */
+#quickDest{display:contents}
+:is(aside.tray,#bar) button{padding-inline:clamp(10px,1.12vw,19px);gap:7px}
+aside.tray #walk{background:#e9eee4;color:#214438}
+#quickDest #explore{color:#fff9e9;background:linear-gradient(155deg,#b74a26,#922f19);box-shadow:inset 0 0 0 1px #863319, inset 0 0 0 3px #fff1bf2e,0 2px 5px #77311833;font-weight:700;letter-spacing:.045em;padding-inline:21px}
+#quickDest #explore svg{color:#ffe1a6;width:24px;height:24px}
+.tray #quickDest button.direct{background:#ffedc8;color:#583516;box-shadow:inset 0 0 0 1px #c38b4378;font-weight:700}
+#quickDest .direct svg{color:#93411e;stroke-width:1.6}
+#quickDest button:focus-visible{outline:3px solid #cf8734;outline-offset:1px}
+@media(max-width:1120px){#pad{bottom:calc(80px + var(--edge))}}
+@media(min-width:741px) and (max-width:940px){
+ :is(aside.tray,#bar) button,#quickDest #explore{padding-inline:9px;font-size:14px;gap:4px}
+ :is(aside.tray,#bar) svg{width:18px;height:18px}
+}
+@media(max-width:740px){
+ :is(aside.tray,#bar){display:grid;gap:3px;padding:5px;border-radius:16px;left:50%;right:auto;transform:translateX(-50%);width:min(100% - 16px,550px);max-width:calc(100% - 16px)}
+ :is(aside.tray,#bar) button,#quickDest #explore{min-width:0;min-height:44px;font-size:14px;letter-spacing:0;padding:4px 1px;gap:3px;flex-direction:column;border-radius:11px}
+ :is(aside.tray,#bar) svg,#quickDest #explore svg{width:19px;height:19px}
+ aside.tray{grid-template-columns:repeat(12,minmax(0,1fr))}
+ aside.tray>button{grid-row:2;grid-column:span 3}
+ aside #quickDest button{grid-row:1;grid-column:span 4;flex-direction:row;font-size:15px;gap:5px}
+ aside #quickDest #explore{flex-direction:row;font-size:15px}
+ aside.tray>button{flex-direction:row;font-size:14px;gap:4px}
+ body:not(.walking,.doing) #toast{bottom:calc(115px + var(--edge))}
+ #bar{grid-template-columns:.8fr .96fr 1.1fr 1.08fr 1.12fr .93fr .75fr}
+ #bar button,#bar #quickDest #explore{font-size:13px}
+}
+@media(max-width:460px){
+ aside.tray>button{flex-direction:column;gap:1px}
+ #bar{grid-template-columns:.8fr .87fr 1fr 1.05fr 1.42fr .88fr .78fr}
+ #bar .places span,#bar #pov span,#bar #explore span{font-size:0}
+ #bar .places span::after,#bar #pov span::after,#bar #explore span::after{font-size:13px}
+ #bar .places span::after{content:'指路'}#bar #pov span::after{content:'视角'}
+ #bar #explore span::after{content:'互动'}
+}
+@media(max-width:374px){
+ aside #quickDest button,aside #quickDest #explore{font-size:14px;gap:3px}
+ #bar{gap:1px;padding:4px;width:calc(100% - 8px);max-width:calc(100% - 8px)}
+ #bar button{font-size:12px} #bar #toHall{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ aside.tray,#bar{display:flex;width:max-content;max-width:calc(100% - 16px)}
+ :is(aside.tray,#bar) button,#quickDest #explore{padding:4px 8px;flex-direction:column;min-height:44px;gap:2px;font-size:13px}
+ aside #quickDest button,aside #quickDest #explore{flex-direction:column;font-size:13px;gap:2px}
+ #pad{bottom:calc(64px + var(--edge))}
+}
+@media(max-height:520px) and (max-width:565px) and (orientation:landscape){
+ :is(aside.tray,#bar) button,#quickDest #explore{padding-inline:3px;min-width:36px}
+}
+
 #speak,#beacon,#endGuide,#embark{position:fixed;z-index:3;transform:translate(-50%,-50%);border:1px solid #ffe3a2;background:#193a32eb;color:#fff3cd;box-shadow:0 3px 14px #10090055;border-radius:24px;font-size:15px;white-space:nowrap;padding:9px 15px}
 #beacon{background:transparent;box-shadow:none;border:0;width:44px;height:44px;display:grid;place-items:center;padding:0}
 #beacon i{pointer-events:none;width:15px;height:15px;border:2px solid #fff4cd;border-radius:50%;background:#ffbb42;box-shadow:0 1px 6px #723911}
@@ -340,7 +391,6 @@ body.reading21 main canvas:not(:first-child){visibility:hidden}
 </style><meta name="description" content="步入黄州安国寺，登临青云塔畔，读十二篇随景故事。可在浏览器中漫游、听钟、泛舟、体验六种光景。三维艺术推演。"><meta property="og:image" content="https://qinmeng827-cpu.github.io/anguo-walk/view.jpg"><link rel="icon" href="icon.svg"></head>
 <body><main></main><button id="artQuick" hidden aria-pressed="true">AI 复色示意　切换原图</button><div id="tags" hidden></div>
 <header><b>黄州</b><div><h1>安国寺与青云塔</h1><div class="panel"><em></em><strong></strong><p></p></div></div></header><section id="shore">
-<button class="interact" id="explore"><svg viewBox="0 0 24 24"><path d="M12 20Q2 19 2 9Q9 9 12 16Q15 9 22 9Q22 19 12 20ZM8 10Q9 6 12 3Q15 6 16 10"/></svg>互动游览</button>
 <button id="culture" aria-haspopup="dialog" aria-keyshortcuts="C" title="文化导览（C）"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20M5 9L9 9.5M15 9.5L19 9"/></svg>文化导览</button>
 <button id="postcard"><svg viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>地标打卡</button>
 <div id="almanac">
@@ -353,9 +403,12 @@ body.reading21 main canvas:not(:first-child){visibility:hidden}
 <div id="lakeHint"></div>
 <div id="composition"><select id="landmark" aria-label="选择打卡地标"></select><button id="guestPose">合影</button><button id="thirds">九宫格</button><button id="caption">题签</button></div><div id="lines" hidden></div>
 <section id="print" class="sheet" hidden><div class="hd"><strong>打卡留影</strong><button class="fold" aria-label="关闭预览">×</button></div><img id="proof" alt="实景预览"><p id="spec"></p><div class="pair"><button id="retake">重新构图</button><a id="save" download>保存照片</a></div></section>
-<aside class="tray"><button id="walk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 12l2-4 4-1 4 5 4 1M12 8l-2 6-5 7m5-7 5 2 2 5"/></svg><span>开始漫游</span></button><button class="places"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 20 4 14 4 10a8 8 0 1 1 16 0c0 4-6 10-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>地点指路</span></button><button class="audio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4m4-8v13m4-15v18m4-14v13m4-7v4"/></svg><span>声音</span></button><button class="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h.5m7.3 0h.5m7.3 0h.5"/></svg><span>更多</span></button></aside>
+<aside class="tray" aria-label="游览菜单"><button id="walk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 12l2-4 4-1 4 5 4 1M12 8l-2 6-5 7m5-7 5 2 2 5"/></svg><span>开始漫游</span></button><button class="places"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 20 4 14 4 10a8 8 0 1 1 16 0c0 4-6 10-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>地点指路</span></button><div id="quickDest"><button class="interact accent" aria-haspopup="dialog" aria-controls="acts" id="explore"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20Q2 19 2 9Q9 9 12 16Q15 9 22 9Q22 19 12 20ZM8 10Q9 6 12 3Q15 6 16 10"/></svg><span>互动游览</span></button>
+<button id="toTower" class="direct" title="直达青云塔"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2M5 8q4-1 7-4 3 3 7 4H5Zm3 0v3m8-3v3M4 13l4-2h8l4 2H4Zm3 0v3m10-3v3M3 18l4-2h10l4 2H3Zm3 0v4m12-4v4M3 22h18m-10 0v-2h2v2"/></svg><span>青云塔</span></button>
+<button id="toHall" class="direct" title="直达大雄宝殿"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6q3 2 6-2h8q3 4 6 2M4 7h16M6 7v2m12-2v2M2 10q2 2 5-1h10q3 3 5 1M3 12h18M5 12v8m14-8v8M8 12v8m8-8v8m-5 0v-5h2v5M3 20h18M2 22h20"/></svg><span>大雄宝殿</span></button>
+</div><button class="audio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10v4m4-8v13m4-15v18m4-14v13m4-7v4"/></svg><span>声音</span></button><button class="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h.5m7.3 0h.5m7.3 0h.5"/></svg><span>更多</span></button></aside>
 <section id="walker">
-<div class="tray" id="bar"><button id="leave"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H4v14h6m-1-7h12m-5-5 5 5-5 5"/></svg><span>退出</span></button><button class="places"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 20 4 14 4 10a8 8 0 1 1 16 0c0 4-6 10-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>地点指路</span></button><button id="pov"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>跟随视角</span></button><button class="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h.5m7.3 0h.5m7.3 0h.5"/></svg><span>更多</span></button></div>
+<div class="tray" id="bar" aria-label="漫游菜单"><button id="leave"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5H4v14h6m-1-7h12m-5-5 5 5-5 5"/></svg><span>退出</span></button><button class="places"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22C10 20 4 14 4 10a8 8 0 1 1 16 0c0 4-6 10-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>地点指路</span></button><button id="pov"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span>跟随视角</span></button><button class="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h.5m7.3 0h.5m7.3 0h.5"/></svg><span>更多</span></button></div>
 <div id="pad"><i></i></div><div id="how"><strong id="where"></strong><small>WASD 行走　拖动转头　Shift 快走　V 切换视角</small></div>
 </section>
 <button id="speak" hidden></button><button id="beacon" aria-label="就近互动" hidden><i></i></button><button id="embark" hidden>点木船或此处登舟</button><button id="wayfinder" hidden aria-label="结束指路"><svg viewBox="0 0 32 32"><path d="M16 1 29 28 16 22 3 28Z"/></svg><span></span><b>×</b></button><button id="endGuide" hidden></button>
@@ -375,7 +428,7 @@ body.reading21 main canvas:not(:first-child){visibility:hidden}
 <h3>游览设置</h3><div class="pair"><button id="play">暂停动画</button><button id="reset">回到全景</button><button id="orbit">环绕</button><button id="label">标注</button><button id="hints">就近提示 · 开</button><button id="hideUI">隐藏界面</button><button id="artControl" aria-pressed="true" style="grid-column:1/-1">壁画 · AI 复色示意　切换原图</button><button id="seatsMode"  aria-pressed="true" style="grid-column:1/-1">中坛 · 三尊推演　切换单尊</button><button id="quality" style="grid-column:1/-1">接触阴影</button><button id="info">建模依据</button><button id="help">操作说明</button></div>
 </section>
 <section id="helpBox" class="sheet" hidden><div class="hd"><strong>操作说明</strong><button class="fold" aria-label="关闭操作说明">×</button></div>
-<h3>观景</h3><p>拖动旋转，双指或滚轮缩放，外景可右键平移。右侧可手选时令、暂停或恢复循环。点时长切换 30、60、12 秒。点「更多」切换画质。点「地点」切换场景，殿内与山门内另有分镜。配乐默认开启。若浏览器限制自动播放，点按页面即可启动。点声音按钮可暂停或换曲。</p>
+<h3>观景</h3><p>底部点「青云塔」或「大雄宝殿」即可直达。全景时看建筑外观，漫游时到塔前或殿内。「互动游览」可选叩钟、礼佛、泛舟等体验。</p><p>拖动旋转，双指或滚轮缩放，外景可右键平移。右侧可手选时令、暂停或恢复循环。点时长切换 30、60、12 秒。点「更多」切换画质。点「地点」切换场景，殿内与山门内另有分镜。配乐默认开启。若浏览器限制自动播放，点按页面即可启动。点声音按钮可暂停或换曲。</p>
 <h3>漫游</h3><p>从山门外以跟随视角起步。拖动转头，左下摇杆或 WASD 移动，Shift 快走。Q / E 转向，PageUp / PageDown 抬头、低头。V 切换跟随，R 回到当前起点。F 进入或退出。</p>
 <p>第一人称下滚轮向后、双指捏合或按减号拉远，按加号拉近，0 恢复。也可从「更多」调整视角。跟随时同步调整镜头距离。</p><h3>天王殿壁画</h3><p>在「地点 → 大殿」中选择「西方净土变」或「法华经变」。按 G 或点画面上的按钮，可在 AI 复色示意与原始影像之间切换。漫游走入天王殿时也能切换。</p><h3>大殿</h3><p>按 B 或点「更多」中的中坛按钮切换三尊、单尊。两种均为陈设推演。</p><p>在供案前焚香。靠近蒲团，点提示或点空蒲团盘坐。点「选座」查看全部 24 个座位。坐下可礼佛、诵读《金刚经》三十二分全文。诵读为合成语音，随音效音量。按 Esc 或点起身回到原位。</p><h3>文化导览</h3><p>全景或行走时点右上方「文化导览」或按 C。用目录、左右键逐篇看景读史。合上读本回到原处。文内链接需联网，点击才会打开。</p><h3>沿路游览</h3><p>点「开始漫游」，看左上角和地面指引。到站收起箭头，走出站点后再提示下一站。也可在「地点指路」选择其他目的地，点「指路」后自己走。金色箭头随转向更新，距离按步行路线估算。点 × 或 Esc 结束。点「地点指路 → 沿途指路」可恢复。老寺长花园需切换区域。也可以选步行到青云塔或莲池，由角色沿路走到目的地。按方向键或拖动可接管。塔后下石阶，沿栈道转向水面，走到码头点木船、登舟提示或按回车，向前划离码头。老寺为独立游览区。</p><p>走近钟、香炉、蒲团等并面向目标，轻点金色光点或底部提示。走近人物，点对话或按 T。「互动游览」还可打开人物名册、细看供案。对白为虚构。诵读可选章节、拖进度、暂停和续诵，离席保留本页进度。</p><h3>湖上游览与打卡</h3><p>泛舟时长按方向键或 WASD，拖动环顾，滚轮或双指缩放。孔明灯会自动入夜，轻点天空放飞。两项均为虚拟创作。地标打卡可选此刻画面或指定地点，拖动构图，空格拍照。互动中也可点拍照或按 P 直接拍下当前视角。照片仅保存到本机。</p><h3>互动</h3><p>走近后面向实物，等提示出现，点提示或按空格进入。点右侧「互动游览」或按 I。湖面从互动游览进入。返回键或 Esc 回原位。</p><p>H 隐藏或显示界面，M 切换声音。未出现互动提示时，行走中按空格暂停或恢复动画。</p></section>
 <section id="mix" class="sheet" hidden aria-label="声音设置">
@@ -436,7 +489,7 @@ body.reading21 main canvas:not(:first-child){visibility:hidden}
 <div id="folioScroll" tabindex="0"><article id="readingPage" aria-live="polite"></article><div id="chapterList" hidden></div></div>
 <div id="folioFoot"><button id="previous">‹　上一篇</button><span id="chapterCount"></span><button id="following">下一篇　›</button></div>
 </div></dialog>
-<script type="application/json" id="playlist">[{"title":"晴庭 · 初晴","seconds":124.76,"db":0,"fade":4,"url":"assets/track0-4bacdaf804c5.mp3"},{"title":"晴庭 · 清风","seconds":124.96,"db":-0.3,"fade":4.45,"url":"assets/track1-d1234cb00077.mp3"},{"title":"南无阿弥陀佛","seconds":129.52,"db":-2.4,"fade":5.9,"url":"assets/track2-d170829764d7.mp3"},{"title":"金色回廊","seconds":129.6,"db":-2.5,"fade":5.25,"url":"assets/track3-2b3d3da56fc0.mp3"}]</script><script src="assets/walk-393ff28df5f0.js" onerror="loadFailed()"></script></body></html>
+<script type="application/json" id="playlist">[{"title":"晴庭 · 初晴","seconds":124.76,"db":0,"fade":4,"url":"assets/track0-4bacdaf804c5.mp3"},{"title":"晴庭 · 清风","seconds":124.96,"db":-0.3,"fade":4.45,"url":"assets/track1-d1234cb00077.mp3"},{"title":"南无阿弥陀佛","seconds":129.52,"db":-2.4,"fade":5.9,"url":"assets/track2-d170829764d7.mp3"},{"title":"金色回廊","seconds":129.6,"db":-2.5,"fade":5.25,"url":"assets/track3-2b3d3da56fc0.mp3"}]</script><script src="assets/walk-0bda9b6f00dc.js" onerror="loadFailed()"></script></body></html>
 
 
 
