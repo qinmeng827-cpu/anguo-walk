@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>黄州 · 安国寺与青云塔 ｜ V21</title>
-<style>*{box-sizing:border-box}
+<script>window.startPacks=new Map(["assets/grounds-0-4ed407d1cff5.bin","assets/grounds-1-79c15562ad0a.bin","assets/grounds-2-3c211dfb92ac.bin","assets/grounds-3-2b510fe82e95.bin","assets/distant-0-a3a07f372b09.bin","assets/distant-1-fa4451adb09e.bin"].map(path=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),60000);return [path,fetch(path,{cache:"force-cache",priority:"high",signal:ctl.signal}).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null).finally(()=>clearTimeout(timer))]}))</script><style>*{box-sizing:border-box}
 :root{--ink:#243d35;--faint:#53685d;--red:#973920;--paper:#fbf7eb;--line:#4c5e4b30;--wash:#355a4710;--ser:STSong,SimSun,'Songti SC',serif;--edge:max(20px,env(safe-area-inset-bottom));--left:max(24px,env(safe-area-inset-left));--top:max(22px,env(safe-area-inset-top))}
 body{margin:0;overflow:hidden;font:16px/1.5 "Microsoft YaHei",sans-serif;color:var(--ink);user-select:none;background:#dedfce}
 body.night{--ink:#fff6dd;--faint:#e9debd;--red:#ffbe8a;--paper:#162c33;--line:#ffebc736;--wash:#fff6dd0e}
@@ -168,7 +168,7 @@ body:not(.seated) :is(#seatBar,#seatHud),.seated :is(#actDock,#story),.clean #se
 #composition button.on{color:#ffe2a5;background:#fff2d624}
 #lines{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.25%,#fff8 33.33%,transparent 33.41%,transparent 66.58%,#fff8 66.67%,transparent 66.75%),linear-gradient(transparent 33.23%,#fff8 33.33%,transparent 33.43%,transparent 66.57%,#fff8 66.67%,transparent 66.77%)}
 #print{inset:0;margin:auto;width:min(900px,96vw);height:fit-content;border-radius:18px}
-#proof{display:block;max-width:100%;max-height:60dvh;margin:auto;user-select:auto}
+#proof,#instantPhoto{display:block;max-width:100%;max-height:60dvh;margin:auto;user-select:auto}
 #save{display:grid;place-items:center;background:#9a391f;color:white;text-decoration:none;border-radius:10px}
 #catalogue button:is([data-act="17"],[data-act="18"],[data-act="19"]){box-shadow:inset 3px 0 #b35833;background:#bd85411c;font-weight:bold}
 :is(.doing,.clean,.opened) #shore,body:not(.doing) #snapHere,.picture #snapHere,body:not(.rowing) #paddle,body:not(.rowing,.flying) #lakeHint,body:not(.picture) #composition,:is(.clean,.opened) :is(#composition,#lines,#snapHere,#lakeHint,#paddle,#actDock),.opened :is(#bar,aside),.seated #snapHere{display:none!important}
@@ -248,6 +248,9 @@ aside.tray #walk{background:#e9eee4;color:#214438}
  :is(aside.tray,#bar) button,#quickDest #explore{padding-inline:3px;min-width:36px}
 }
 
+
+@media(max-height:640px) and (min-height:521px){#shore{gap:4px}#shore>button{min-height:40px}#almanac button{min-height:32px}}
+@media(max-height:520px){#shore{max-height:calc(100dvh - 100px);overflow:auto;scrollbar-width:thin}}
 #speak,#beacon,#endGuide,#embark{position:fixed;z-index:3;transform:translate(-50%,-50%);border:1px solid #ffe3a2;background:#193a32eb;color:#fff3cd;box-shadow:0 3px 14px #10090055;border-radius:24px;font-size:15px;white-space:nowrap;padding:9px 15px}
 #beacon{background:transparent;box-shadow:none;border:0;width:44px;height:44px;display:grid;place-items:center;padding:0}
 #beacon i{pointer-events:none;width:15px;height:15px;border:2px solid #fff4cd;border-radius:50%;background:#ffbb42;box-shadow:0 1px 6px #723911}
@@ -309,89 +312,15 @@ body:has(#embark:not([hidden])) #toast{bottom:calc(155px + var(--edge))}
 @media(max-width:365px){#wayfinder{font-size:13px;max-width:calc(100vw - 151px)}#wayfinder svg{flex-shrink:0}#bar button{font-size:13px}}
 
 #resumeTrail{background:#f2e6ce;color:#264239;width:100%;margin:0 0 10px;font-weight:600}
-#shore #culture{background:#f9ebcded;color:#253e34;border-color:#fce7b9}
-#culture svg{stroke:#983d26}
-@media(max-height:640px) and (min-height:521px){#shore{gap:4px}#shore>button{min-height:40px}#almanac button{min-height:32px}}
-@media(max-height:520px){#shore #culture{order:-1}#shore{max-height:calc(100dvh - 100px);overflow:auto;scrollbar-width:thin}}
-body.reading21>:not(main,#folio,script){visibility:hidden!important}
-body.reading21 main:after{display:none}
-#folio{--ink:#253f36;--faint:#53685d;--paper:#fcf7e9;--red:#953d25;--line:#98763d44;--margin:clamp(22px,2.4vw,43px);width:100%;height:100dvh;inset:0;max-width:none;max-height:none;background:transparent;border:0;margin:0;box-shadow:none;overflow:hidden;padding:0;border-radius:0}
-#folio::backdrop{background:transparent}
-#folio[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(395px,34%,565px);grid-template-rows:minmax(0,1fr)}
-#folio button{position:static;float:none;font:500 15px/1.4 "Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;min-height:43px;background:none;border:none;border-radius:7px}
-#sceneWindow{position:relative;min-height:0;min-width:0}
-#sceneLabel{position:absolute;left:var(--left);bottom:var(--edge);display:flex;align-items:center;gap:13px;color:#fff8e4;font:21px/1.35 var(--ser);letter-spacing:2px;text-shadow:0 2px 6px #000}
-#sceneWindow:before{content:"";position:absolute;inset:57% 0 0;background:linear-gradient(transparent,#0b201c8a)}
-#sceneLabel b{background:#9b3d25;box-shadow:0 0 0 2px #9b3d25;border:1px solid #ffe3b2;border-radius:3px;padding:4px 3px;writing-mode:vertical-rl;font-size:15px;font-weight:500;text-shadow:none}
-#folioPaper{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(125deg,#fffdf4,#f7f0df);box-shadow:0 0 22px #291b1245;z-index:1}
-#folioHead,#folioFoot{display:flex;align-items:center;gap:10px;padding:10px var(--margin)}
-#folioHead{color:#fff4d7;background:#163e35;border-bottom:3px solid #c79c60;padding-top:max(10px,env(safe-area-inset-top))}
-#folioHead strong{margin-right:auto;font:600 21px var(--ser);letter-spacing:3px}
-#folio #contents{padding:0 10px;color:#ffe9bb}
-#contents svg{width:17px}
-#folio #contents[aria-expanded=true]{background:#fffae722}
-#folio #folioClose{font:30px/1 Arial;border:1px solid #ffefc855;min-width:43px}
-#folioScroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#b6a88d transparent;overscroll-behavior:contain;padding:clamp(20px,3.4vh,45px) var(--margin);outline-offset:-4px}
-#folioScroll:focus-visible{outline:2px solid #a6905c}
-#readingPage .period{font-size:14px;color:var(--red);letter-spacing:1.5px;display:flex;gap:12px;align-items:center}
-#readingPage .period:after{content:"";height:1px;background:var(--line);flex:1}
-#readingPage h2{font:600 clamp(25px,2.07vw,34px)/1.4 var(--ser);letter-spacing:1px;margin:9px 0 23px;outline:none;text-wrap:balance}
-#readingPage blockquote{margin:0 0 21px;color:#8e381e;font:600 clamp(19px,1.42vw,24px)/1.6 var(--ser);border-left:2px solid #b77b46;padding:1px 0 1px 13px}
-#readingPage cite{display:block;font:13px/1.6 "Microsoft YaHei",sans-serif;letter-spacing:.5px;margin:6px 0 0 8px;color:#805c3d}
-#readingPage p{color:#283d36;font-size:clamp(16px,1.12vw,18px);line-height:1.94;margin:0 0 13px;text-align:justify}
-#readingPage b{font-size:13px;letter-spacing:1px;color:var(--red);margin-right:10px}
-#readingPage .look{background:#3058410f;padding:13px 16px;font:15px/1.85 "Microsoft YaHei",sans-serif;margin:21px 0;color:#344f46;border-radius:6px}
-#readingPage .look b{color:#245244}
-.sources21{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin:25px 0 6px}
-.sources21 span{font-size:12px;color:var(--faint)}
-#readingPage a{display:block;padding:11px 0;border-top:1px solid var(--line);text-decoration:none;font-size:14px;line-height:1.6}
-#readingPage a:hover span{text-decoration:underline;text-underline-offset:3px}
-#folio small{margin:2px 0 0;font:13px/1.6 "Microsoft YaHei",sans-serif;color:var(--faint)}
-#folioFoot{border-top:1px solid var(--line);justify-content:space-between;padding-bottom:max(10px,env(safe-area-inset-bottom))}
-#folioFoot button{padding:0 16px;border:1px solid #25493f40}
-#folio #following{background:#21493f;color:#fff5da}
-#chapterCount{font:italic 17px Georgia;color:#79522e}
-#chapterList h3{margin:18px 0 7px;color:var(--red)}
-#chapterList h3:first-child{margin-top:0}
-#chapterList button{padding:10px 12px;width:100%;justify-content:flex-start;text-align:left;gap:15px;border-bottom:1px solid var(--line);border-radius:0}
-#chapterList button[aria-current=true]{background:#d4c0964a}
-#chapterList em{font:italic 19px Georgia;color:#a4482d}
-@media(max-width:780px) and (min-height:521px),(max-aspect-ratio:4/5){
- #folio[open]{grid-template-columns:100%;grid-template-rows:35% 65%}
- #sceneLabel{font-size:17px;bottom:15px;left:18px;gap:9px}
- #sceneLabel b{font-size:12px}
- #folioHead,#folioFoot{padding:5px 16px}
- #folioFoot{padding-bottom:max(6px,env(safe-area-inset-bottom))}
- #folioHead strong{font-size:19px}
- #folioScroll{padding:17px 21px}
- #readingPage h2{margin:4px 0 14px;font-size:24px}
- #readingPage blockquote{margin-bottom:14px;font-size:18px}
- #readingPage p{line-height:1.82}
-}
-@media(max-height:520px){
- #folio[open]{grid-template-columns:minmax(0,1fr) min(55%,410px);grid-template-rows:100%}
- #folioHead,#folioFoot{padding:3px 12px}
- #folioScroll{padding:15px 18px}
- #folioHead strong{font-size:17px;letter-spacing:1px}
- #folioFoot button{padding:0 9px;font-size:14px}
- #sceneLabel{font-size:16px;letter-spacing:0}
-}
-
-#folio #folioRefs{color:#ffe9bb;padding:0 5px}
-.sources21:focus{outline:none;color:#973920}
-body.reading21 main canvas:not(:first-child){visibility:hidden}
-@media(max-width:360px),(max-height:520px){#folioHead{gap:3px}#folio #contents{padding:0 6px}#folioHead strong{font-size:16px;letter-spacing:1px}}
-@media(max-width:660px) and (min-height:521px){.walking #artQuick{top:calc(var(--top) + 76px);left:var(--left);transform:none;max-width:calc(100vw - 155px)}}
 
 #artQuick{position:fixed;top:var(--top);left:50%;transform:translateX(-50%);border-radius:24px;padding:10px 18px;min-height:44px;background:#163730ed;border:1px solid #fce3ad91;color:#fff4d8;box-shadow:0 3px 15px #14090738;white-space:nowrap;font-size:15px}
 #artQuick[aria-pressed=false]{background:#60331fed}
 #artQuick:hover{border-color:white}
 :is(.clean,.doing,.opened) #artQuick{display:none}
 @media(max-width:850px){#artQuick{top:auto;bottom:calc(var(--edge) + 75px);font-size:14px;padding:7px 13px}.walking #artQuick{bottom:auto;top:calc(var(--top) + 57px)}}
-</style><meta name="description" content="步入黄州安国寺，登临青云塔畔，读十二篇随景故事。可在浏览器中漫游、听钟、泛舟、体验六种光景。三维艺术推演。"><meta property="og:image" content="https://qinmeng827-cpu.github.io/anguo-walk/view.jpg"><link rel="icon" href="icon.svg"></head>
+</style><link rel="preload" href="assets/walk-676628e2ccdb.js" as="script" fetchpriority="high"><meta name="description" content="步入黄州安国寺，登临青云塔畔。可在浏览器中漫游、听钟、泛舟、体验六种光景。三维艺术推演。"><meta property="og:image" content="https://qinmeng827-cpu.github.io/anguo-walk/view.jpg"><link rel="icon" href="icon.svg"></head>
 <body><main></main><button id="artQuick" hidden aria-pressed="true">AI 复色示意　切换原图</button><div id="tags" hidden></div>
 <header><b>黄州</b><div><h1>安国寺与青云塔</h1><div class="panel"><em></em><strong></strong><p></p></div></div></header><section id="shore">
-<button id="culture" aria-haspopup="dialog" aria-keyshortcuts="C" title="文化导览（C）"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20M5 9L9 9.5M15 9.5L19 9"/></svg>文化导览</button>
 <button id="postcard"><svg viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>地标打卡</button>
 <div id="almanac">
 <button id="forecast" aria-expanded="true" aria-controls="seasons">时令与光景<span>晴日</span></button>
@@ -430,7 +359,7 @@ body.reading21 main canvas:not(:first-child){visibility:hidden}
 <section id="helpBox" class="sheet" hidden><div class="hd"><strong>操作说明</strong><button class="fold" aria-label="关闭操作说明">×</button></div>
 <h3>观景</h3><p>底部点「青云塔」或「大雄宝殿」即可直达。全景时看建筑外观，漫游时到塔前或殿内。「互动游览」可选叩钟、礼佛、泛舟等体验。</p><p>拖动旋转，双指或滚轮缩放，外景可右键平移。右侧可手选时令、暂停或恢复循环。点时长切换 30、60、12 秒。点「更多」切换画质。点「地点」切换场景，殿内与山门内另有分镜。配乐默认开启。若浏览器限制自动播放，点按页面即可启动。点声音按钮可暂停或换曲。</p>
 <h3>漫游</h3><p>从山门外以跟随视角起步。拖动转头，左下摇杆或 WASD 移动，Shift 快走。Q / E 转向，PageUp / PageDown 抬头、低头。V 切换跟随，R 回到当前起点。F 进入或退出。</p>
-<p>第一人称下滚轮向后、双指捏合或按减号拉远，按加号拉近，0 恢复。也可从「更多」调整视角。跟随时同步调整镜头距离。</p><h3>天王殿壁画</h3><p>在「地点 → 大殿」中选择「西方净土变」或「法华经变」。按 G 或点画面上的按钮，可在 AI 复色示意与原始影像之间切换。漫游走入天王殿时也能切换。</p><h3>大殿</h3><p>按 B 或点「更多」中的中坛按钮切换三尊、单尊。两种均为陈设推演。</p><p>在供案前焚香。靠近蒲团，点提示或点空蒲团盘坐。点「选座」查看全部 24 个座位。坐下可礼佛、诵读《金刚经》三十二分全文。诵读为合成语音，随音效音量。按 Esc 或点起身回到原位。</p><h3>文化导览</h3><p>全景或行走时点右上方「文化导览」或按 C。用目录、左右键逐篇看景读史。合上读本回到原处。文内链接需联网，点击才会打开。</p><h3>沿路游览</h3><p>点「开始漫游」，看左上角和地面指引。到站收起箭头，走出站点后再提示下一站。也可在「地点指路」选择其他目的地，点「指路」后自己走。金色箭头随转向更新，距离按步行路线估算。点 × 或 Esc 结束。点「地点指路 → 沿途指路」可恢复。老寺长花园需切换区域。也可以选步行到青云塔或莲池，由角色沿路走到目的地。按方向键或拖动可接管。塔后下石阶，沿栈道转向水面，走到码头点木船、登舟提示或按回车，向前划离码头。老寺为独立游览区。</p><p>走近钟、香炉、蒲团等并面向目标，轻点金色光点或底部提示。走近人物，点对话或按 T。「互动游览」还可打开人物名册、细看供案。对白为虚构。诵读可选章节、拖进度、暂停和续诵，离席保留本页进度。</p><h3>湖上游览与打卡</h3><p>泛舟时长按方向键或 WASD，拖动环顾，滚轮或双指缩放。孔明灯会自动入夜，轻点天空放飞。两项均为虚拟创作。地标打卡可选此刻画面或指定地点，拖动构图，空格拍照。互动中也可点拍照或按 P 直接拍下当前视角。照片仅保存到本机。</p><h3>互动</h3><p>走近后面向实物，等提示出现，点提示或按空格进入。点右侧「互动游览」或按 I。湖面从互动游览进入。返回键或 Esc 回原位。</p><p>H 隐藏或显示界面，M 切换声音。未出现互动提示时，行走中按空格暂停或恢复动画。</p></section>
+<p>第一人称下滚轮向后、双指捏合或按减号拉远，按加号拉近，0 恢复。也可从「更多」调整视角。跟随时同步调整镜头距离。</p><h3>天王殿壁画</h3><p>在「地点 → 大殿」中选择「西方净土变」或「法华经变」。按 G 或点画面上的按钮，可在 AI 复色示意与原始影像之间切换。漫游走入天王殿时也能切换。</p><h3>大殿</h3><p>按 B 或点「更多」中的中坛按钮切换三尊、单尊。两种均为陈设推演。</p><p>在供案前焚香。靠近蒲团，点提示或点空蒲团盘坐。点「选座」查看全部 24 个座位。坐下可礼佛、诵读《金刚经》三十二分全文。诵读为合成语音，随音效音量。按 Esc 或点起身回到原位。</p><h3>沿路游览</h3><p>点「开始漫游」，看左上角和地面指引。到站收起箭头，走出站点后再提示下一站。也可在「地点指路」选择其他目的地，点「指路」后自己走。金色箭头随转向更新，距离按步行路线估算。点 × 或 Esc 结束。点「地点指路 → 沿途指路」可恢复。老寺长花园需切换区域。也可以选步行到青云塔或莲池，由角色沿路走到目的地。按方向键或拖动可接管。塔后下石阶，沿栈道转向水面，走到码头点木船、登舟提示或按回车，向前划离码头。老寺为独立游览区。</p><p>走近钟、香炉、蒲团等并面向目标，轻点金色光点或底部提示。走近人物，点对话或按 T。「互动游览」还可打开人物名册、细看供案。对白为虚构。诵读可选章节、拖进度、暂停和续诵，离席保留本页进度。</p><h3>湖上游览与打卡</h3><p>泛舟时长按方向键或 WASD，拖动环顾，滚轮或双指缩放。孔明灯会自动入夜，轻点天空放飞。两项均为虚拟创作。地标打卡可选此刻画面或指定地点，拖动构图，空格拍照。互动中也可点拍照或按 P 直接拍下当前视角。照片仅保存到本机。</p><h3>互动</h3><p>走近后面向实物，等提示出现，点提示或按空格进入。点右侧「互动游览」或按 I。湖面从互动游览进入。返回键或 Esc 回原位。</p><p>H 隐藏或显示界面，M 切换声音。未出现互动提示时，行走中按空格暂停或恢复动画。</p></section>
 <section id="mix" class="sheet" hidden aria-label="声音设置">
 <div class="hd"><strong>声音</strong><button id="muteAll">全部静音</button><button class="fold" aria-label="关闭声音面板">×</button></div>
 <div class="musicZone"><div class="sequence">室内循环　A → B → A</div><button id="zoneMode" title="切换随景播放、固定室外、固定室内">随景播放</button></div>
@@ -475,21 +404,14 @@ body.reading21 main canvas:not(:first-child){visibility:hidden}
 </style><div id="status"><section><small>黄州　·　三维漫游</small><h1>安国寺与青云塔</h1><progress aria-label="载入场景" value="0" max="100"></progress><span id="loadprogress" role="status">正在准备三维场景…</span><button hidden onclick="location.reload()">重新载入</button></section></div>
 <script>window.loadFailed=()=>{const m=document.querySelector('#loadprogress');if(!m)return;m.textContent='载入未完成，请检查网络并使用支持 WebGL 2 的浏览器。';document.querySelector('#status button').hidden=false};window.addEventListener('error',()=>{if(document.querySelector('#status'))loadFailed()});</script>
 
-<dialog><button onclick="this.parentNode.close()" aria-label="关闭">×</button><h2>建模依据与范围</h2><p><a href="credits.html" target="_blank" rel="noopener">查看完整署名、许可与史料</a></p><p><strong>V21</strong>　文化导览各篇附出处及取景说明。北宋寺院、清代文保建筑、当代重建分开叙述。　供器造型、塔后步道、码头和对白均为艺术设计。《金刚般若波罗蜜经》采用鸠摩罗什译通行本三十二分正文，微软云健合成诵读。莲池泛舟、夜放孔明灯为虚拟体验，非现场活动。全景与俯视隐去外围林带，步行时可见。加宽天王殿，西壁为敦煌莫高窟<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Western_Pure_Land_Illustration,_Cave_220,_Mogao_Caves.jpg">第 220 窟南壁《西方净土变》</a>，东壁为<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_217_-_South_Wall_of_the_Main_Chamber_-_Lotus_Sutra_tableau_%28preaching_Buddha_with_Summit_of_Being_atop%3B_parable_of_the_Phantom_city_to_the_right%29.png">第 217 窟南壁《法华经变》</a>。两图为维基共享资源标示的公有领域二维原作复制影像，后者图源为普林斯顿大学唐氏中心。在此借景陈设。默认展示基于两幅原图的 AI 复色示意，缺损、人物、手势及衣纹等含推绘，不能作为原貌或原色依据。按 G 可对照原始影像。东西折返阶已补齐台面并在上层留出栏杆开口。抬高山门及大殿，增设高坛、庭中香炉、鱼缸和花坛。<a href="https://www.fjdh.cn/ffzt/fjhy/ahsy2013/10/120826299895.html" target="_blank">黄州安国寺旧殿记述</a>提及释迦与十八罗汉。大殿外观按本次提供的远、近两张照片调整，标高、开间和题刻为推拟。</p><p><strong>人物</strong>　近景重制僧侣与来客。头颈、双手与皮肤取材于 MakeHuman Team 的 <a href="https://www.makehumancommunity.org/about/license.html" target="_blank" rel="noopener">CC0 核心素材</a>，经形态混合、裁剪、重绑与材质调整。服饰和动作属艺术设计。周边地形、植被、水文与光景均为艺术推想。更多菜单可切换屏幕空间接触阴影，移动设备默认关闭。</p><p><strong>漫游与礼佛</strong>　按使用者提供的线索打开佛后通道。后门形式、院落、荷池、亭榭、步道及访客行为均属艺术推想。焚香、盘坐、合掌礼佛和《金刚经》三十二分全文合成诵读为体验设计。</p>
+<dialog><button onclick="this.parentNode.close()" aria-label="关闭">×</button><h2>建模依据与范围</h2><p><a href="credits.html" target="_blank" rel="noopener">查看完整署名与许可</a></p><p><strong>V21</strong>　供器造型、塔后步道、码头和对白均为艺术设计。《金刚般若波罗蜜经》采用鸠摩罗什译通行本三十二分正文，微软云健合成诵读。莲池泛舟、夜放孔明灯为虚拟体验，非现场活动。全景与俯视隐去外围林带，步行时可见。加宽天王殿，西壁为敦煌莫高窟<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Western_Pure_Land_Illustration,_Cave_220,_Mogao_Caves.jpg">第 220 窟南壁《西方净土变》</a>，东壁为<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Mogao_Cave_217_-_South_Wall_of_the_Main_Chamber_-_Lotus_Sutra_tableau_%28preaching_Buddha_with_Summit_of_Being_atop%3B_parable_of_the_Phantom_city_to_the_right%29.png">第 217 窟南壁《法华经变》</a>。两图为维基共享资源标示的公有领域二维原作复制影像，后者图源为普林斯顿大学唐氏中心。在此借景陈设。默认展示基于两幅原图的 AI 复色示意，缺损、人物、手势及衣纹等含推绘，不能作为原貌或原色依据。按 G 可对照原始影像。东西折返阶已补齐台面并在上层留出栏杆开口。抬高山门及大殿，增设高坛、庭中香炉、鱼缸和花坛。<a href="https://www.fjdh.cn/ffzt/fjhy/ahsy2013/10/120826299895.html" target="_blank">黄州安国寺旧殿记述</a>提及释迦与十八罗汉。大殿外观按本次提供的远、近两张照片调整，标高、开间和题刻为推拟。</p><p><strong>人物</strong>　近景重制僧侣与来客。头颈、双手与皮肤取材于 MakeHuman Team 的 <a href="https://www.makehumancommunity.org/about/license.html" target="_blank" rel="noopener">CC0 核心素材</a>，经形态混合、裁剪、重绑与材质调整。服饰和动作属艺术设计。周边地形、植被、水文与光景均为艺术推想。更多菜单可切换屏幕空间接触阴影，移动设备默认关闭。</p><p><strong>漫游与礼佛</strong>　按使用者提供的线索打开佛后通道。后门形式、院落、荷池、亭榭、步道及访客行为均属艺术推想。焚香、盘坐、合掌礼佛和《金刚经》三十二分全文合成诵读为体验设计。</p>
 <p>本场景展示黄州安国寺新、老两处院落与东南侧青云塔的关系。各视角均使用同一个模型。点选标注可前往对应视角。按 H 隐藏或显示界面，Esc 恢复。新寺的中轴从山门向大殿延伸，方向约为北偏东。</p>
 <p><strong>新寺</strong>　参考<a href="https://fo.ifeng.com/c/8Xv0IPNwfWd" target="_blank">寺方公开照片</a>、<a href="https://m.cnhubei.com/content/2025-02/02/content_18909631.html" target="_blank">极目新闻航拍</a>和<a href="https://www.chinavalue.net/article/2023/12/18/1959215.html" target="_blank">实地走访</a>，表现山门、西鼓楼、天王殿、高台大雄宝殿和临湖楼阁。夜景为艺术化模拟。</p>
 <p><strong>老寺</strong>　<a href="https://www.infzm.com/contents/279036" target="_blank">南方周末</a>记载黄墙及「安国禅林」匾额。结合<a href="https://fo.sina.com.cn/temple/2013-01-04/11055207.shtml" target="_blank">旧寺资料</a>和<a href="https://ausnznet.com/archive/zl.php?id=6877" target="_blank">游记</a>推建前殿、方院、长花园、厢房与后殿。各时期记述不完全一致，展示旧制，未确认每座建筑今天的存留情况。</p>
 <p><strong>青云塔</strong>　按<a href="https://www.fjdh.cn/wumin/2010/10/100734129741.html" target="_blank">勘察文章</a>取基底至刹顶约 39.8 米。56 个门位含 16 个实门，题刻、朴树和石纹为示意。</p>
 <p>场地参照 <a href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer" target="_blank">Esri World Imagery</a> 目视估算。院落间距、老寺落位、屋面、园林及岸线均有推定。大雄宝殿可入内，其他殿宇以外观展示为主。未覆盖城市街区或完整湖面，不作为工程测绘和修缮依据。</p><p><strong>内景与造像</strong>　中坛参照上海玉佛禅寺<a href="https://www.yufotemple.com/view/152" target="_blank">大雄宝殿</a>，依次为阿弥陀佛、释迦牟尼佛和药师佛。按 B 或在「更多」中同位切换单尊。两种陈设均为推演，未考定安国寺现殿。按现场线索设两侧四菩萨、佛后弥勒与后通道。山门敞廊四天王参考<a href="https://ishare.ifeng.com/c/s/v00291sNGWeDd656G5rPw--nguJpYRPcr--AD-_haiQ5ZJWycw__" target="_blank">玉佛禅寺实拍</a>。全部可见造像由 Blender 工程导出。中坛按<a href="https://photovaras.blogspot.com/2020/04/templo-del-buda-de-jade.html" target="_blank">现殿实拍</a>重新塑形，三尊共享参数化结构，分别托莲、法轮、宝塔。文殊借龙座观音坐姿，普贤另配改塑石象，地藏借罗汉坐姿，十八罗汉由七件母模变化而来。参照照片与制作依据见随附署名。</p>
 <p>Scan-the-World 的基础与增补网格经缩放、焊接、部分减面和镜像、法线及着色调整。场景及渲染图按 <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享，限非商业使用，须署名、注明修改并以相同方式共享。原作均非本寺现场扫描。基础文件保留的旧像在场景中隐藏。第九版增补门厅木作、柱头、莲华浮雕、莲座、材质与互动机位，均为艺术化复原。</p><ul><li><a href="https://doi.org/10.5281/zenodo.21171068" target="_blank" rel="noopener">Guardian King of the South and Buddhist Guardian King of the East at The Asian Art Museum, San Francisco</a></li><li><a href="https://doi.org/10.5281/zenodo.21243837" target="_blank" rel="noopener">Vaishravana, the Guardian King of the North at The Asian Art Museum, San Francisco</a></li><li><a href="https://doi.org/10.5281/zenodo.21527974" target="_blank" rel="noopener">Buddha Shakyamuni</a></li><li><a href="https://doi.org/10.5281/zenodo.21679675" target="_blank" rel="noopener">Standing Bodhisattva at The Guimet Museum, Paris</a></li><li><a href="https://doi.org/10.5281/zenodo.21414651" target="_blank" rel="noopener">Avalokiteshvara Bodhisattva in the Water-Moon Form (Shuiyue Guanyin)</a></li><li><a href="https://doi.org/10.5281/zenodo.21692902" target="_blank" rel="noopener">Luohan, British Museum</a></li><li><a href="https://doi.org/10.5281/zenodo.21678579" target="_blank" rel="noopener">Henan Budai Buddha, British Museum</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21215718">Guanyin on a Dragon Throne at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21487915">Puxian at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21527748">Guardian Lion at The Asian Art Museum, San Francisco</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21243685">Elephant and Obelisk in Rome, Italy</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21647801">Guardian Lion, Northern Qi Dynasty, at the Metropolitan Museum of Art, New York</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21647674">Luohan at The Royal Ontario Museum, Canada</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21680556">Luohan at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21671014">Monk at The Royal Ontario Museum, Canada</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21354289">Iron Luohan at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21243992">Seated Arhat at The Guimet Museum, Paris</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21648558">Luohan</a></li></ul></dialog>
-<dialog id="folio" aria-label="文化导览">
-<div id="sceneWindow"><div id="sceneLabel"><b>黄州</b><span></span></div></div>
-<div id="folioPaper">
-<div id="folioHead"><strong>文化导览</strong><button id="folioRefs" aria-label="查看本篇出处">出处</button><button id="contents" aria-expanded="false" aria-controls="chapterList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg>目录</button><button id="folioClose" aria-label="关闭文化导览，返回原处" title="返回原处（Esc）" autofocus>×</button></div>
-<div id="folioScroll" tabindex="0"><article id="readingPage" aria-live="polite"></article><div id="chapterList" hidden></div></div>
-<div id="folioFoot"><button id="previous">‹　上一篇</button><span id="chapterCount"></span><button id="following">下一篇　›</button></div>
-</div></dialog>
-<script type="application/json" id="playlist">[{"title":"晴庭 · 初晴","seconds":124.76,"db":0,"fade":4,"url":"assets/track0-4bacdaf804c5.mp3"},{"title":"晴庭 · 清风","seconds":124.96,"db":-0.3,"fade":4.45,"url":"assets/track1-d1234cb00077.mp3"},{"title":"南无阿弥陀佛","seconds":129.52,"db":-2.4,"fade":5.9,"url":"assets/track2-d170829764d7.mp3"},{"title":"金色回廊","seconds":129.6,"db":-2.5,"fade":5.25,"url":"assets/track3-2b3d3da56fc0.mp3"}]</script><script src="assets/walk-0bda9b6f00dc.js" onerror="loadFailed()"></script></body></html>
+<script type="application/json" id="playlist">[{"title":"晴庭 · 初晴","seconds":124.76,"db":0,"fade":4,"url":"assets/track0-4bacdaf804c5.mp3"},{"title":"晴庭 · 清风","seconds":124.96,"db":-0.3,"fade":4.45,"url":"assets/track1-d1234cb00077.mp3"},{"title":"南无阿弥陀佛","seconds":129.52,"db":-2.4,"fade":5.9,"url":"assets/track2-d170829764d7.mp3"},{"title":"金色回廊","seconds":129.6,"db":-2.5,"fade":5.25,"url":"assets/track3-2b3d3da56fc0.mp3"}]</script><script src="assets/walk-676628e2ccdb.js" onerror="loadFailed()"></script></body></html>
 
 
 
