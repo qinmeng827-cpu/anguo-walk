@@ -1,6 +1,21 @@
 # 黄州安国寺与青云塔 · V21 署名与许可
 
-本次依项目提供的山门正背照、大殿和中坛照片调整题额与陈设。门匾采用所提供照片中的匾面，原照片权利归各自权利人。两墙字序参照[凤凰网佛教文化所刊照片](https://fo.ifeng.com/c/8Xv0IPNwfWd)，山门形制另参考[极目新闻的春节实拍](https://m.cnhubei.com/content/2025-02/02/content_18909631.html)。盘龙柱、石狮、造像、题字、星宿藻井等为三维艺术推演。中门为步行开放。造像在原工程基础上使用 Blender 改制，保留原作与许可。四只猫由项目自行建模，互动使用 Joseph SARDIN 的 [Little Meow of a Cat #1](https://bigsoundbank.com/little-meow-of-a-cat-s0494.html)（CC0），播放时调整音调与音量。网页优化分包与拍照预览，并已移除文化导览。现有素材来源、作者、许可和历次改编说明完整保留在下文，历史段落所说的“本版”均指其原有版本。分享本版请注明 V21 并保留本文件。
+## 寺猫互动定稿
+
+保留 Mint 的四只猫和项目绑定的每只 30 个关节。加入按头蹭脸、眼睑动画、等候击掌、追逐羽毛和小跳、交替踩垫、吃鱼及伸展。玩具、食碗、鱼干、软垫和反馈图案由项目现场生成。呼噜声与击掌声由程序合成，原有猫叫沿用 Joseph Sardin 的 CC0 录音。猫的名字、习性、动作和放置地点均为艺术设计。
+
+
+## 殿内光影修订
+
+本轮沿用 A 版精修模型与寺猫的关节、蒙皮和步态。按分区调校中坛、侧龛、罗汉与山门的光照，调整贴金和髹漆的表面响应，补充六种天气和时段下的室内灯光设置。造像、色泽与光影为艺术推演。前后对照图由两版漫游工程在同一机位、相同区域裁剪条件下渲染。使用和分享请一并保留下列署名、原作许可及改编说明。
+
+
+## A 版造像精修与寺猫整合
+
+本轮对 A 版的中坛三尊、两位立像和四天王进行立体造型调整，重做若干衣片、袖口衔接和垂帛。十八罗汉沿用原坐姿、底本及各自面貌，轻修局部。调整顶点彩绘、金面粗糙度和殿内布光。手势、须发、背面、暗部和实拍未覆盖之处按艺术判断推演。对照册中的前后图由本项目两个版本的分件分别渲染。本次改编和图例沿用下列作者署名及许可。
+
+
+本次依项目提供的山门正背照、大殿和中坛照片调整题额与陈设。门匾采用所提供照片中的匾面，原照片权利归各自权利人。两墙字序参照[凤凰网佛教文化所刊照片](https://fo.ifeng.com/c/8Xv0IPNwfWd)，山门形制另参考[极目新闻的春节实拍](https://m.cnhubei.com/content/2025-02/02/content_18909631.html)。盘龙柱、石狮、造像、题字、星宿藻井等为三维艺术推演。中门为步行开放。造像在原工程基础上使用 Blender 改制，保留原作与许可。寺猫更新使用 Mint 的 [Realistic Kitten](https://mint.gg/free-3d-models/realistic-kitten)、[Ragdoll Cat](https://mint.gg/free-3d-models/ragdoll-cat)、[Tuxedo Cat](https://mint.gg/free-3d-models/tuxedo-cat) 和 [Calico Cat](https://mint.gg/free-3d-models/calico-cat)（CC0 1.0），由本项目调整足底、骨骼、蒙皮和实时步态，互动使用 Joseph SARDIN 的 [Little Meow of a Cat #1](https://bigsoundbank.com/little-meow-of-a-cat-s0494.html)（CC0），播放时调整音调与音量。网页优化分包与拍照预览，并已移除文化导览。现有素材来源、作者、许可和历次改编说明完整保留在下文，历史段落所说的“本版”均指其原有版本。分享本版请注明 V21 并保留本文件。
 
 场景、改编造像及渲染截图按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 共享。署名、限非商业、注明改动、相同方式共享。作者与素材的独立条件继续适用。苏轼古文与诗作本身属公有领域。短引参照维基文库所收《东坡全集》简体显示。未收录该站整篇转录、现代报道全文或外部网页图片。引用和链接不改变原有权利。
 
@@ -105,5 +120,4 @@ V17 延用 V16 的两幅敦煌壁画复制影像作为原图。网页默认显�
 - [系统素材包清单](https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) 中作者为 makehuman_system 的 middleage_asian_male、old_asian_male、young_asian_male、young_asian_female 四组皮肤。取自[官方 CC0 压缩包](https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip)，保留原 PNG 与材质头信息，网页内为 WebP 编码。
 - [项目授权页](https://www.makehumancommunity.org/about/license.html)、[代码与素材分立声明](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md)、[素材许可全文](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.ASSETS.md)。源码 work/v14/mh 保留声明、原文件及 SHA256 校验清单。
 - 二次制作包括混合面部形态、裁出头颈和双手、腕指变形、眼睑与口部动画、肤色调整和关节重绑。发束、眼眉、服饰与布纹、田相衣片、背包、念珠、鞋、扫帚和动作控制由本版程序生成。远景切回原有简模。
-
 
