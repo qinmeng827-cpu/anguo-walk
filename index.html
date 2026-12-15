@@ -1,5 +1,41 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><title>黄州 · 安国寺与青云塔 ｜ V21</title>
-<script>window.startPacks=new Map(["assets/grounds-0-4ed407d1cff5.bin","assets/grounds-1-79c15562ad0a.bin","assets/grounds-2-3c211dfb92ac.bin","assets/grounds-3-2b510fe82e95.bin","assets/distant-0-a3a07f372b09.bin","assets/distant-1-fa4451adb09e.bin"].map(path=>{const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),60000);return [path,fetch(path,{cache:"force-cache",priority:"high",signal:ctl.signal}).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null).finally(()=>clearTimeout(timer))]}))</script><style>*{box-sizing:border-box}
+<script>(()=>{
+ const prefix='anguo-walk/models/'
+ const version=prefix+'75a7fced6874'
+ const store=(async()=>{
+  try{return await caches.open(version)}catch{return null}
+ })()
+ const valid=async (path,buf,len)=>{
+  if(!buf||buf.byteLength!==len)return false
+  if(!globalThis.crypto?.subtle)return true
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',buf))
+  return path.endsWith('-'+[...hash.subarray(0,6)].map(v=>v.toString(16).padStart(2,'0')).join('')+'.bin')
+ }
+ window.blockData=async ([path,len],retry,initial)=>{
+  const cache=await store
+  if(cache&&!retry){
+   try{
+    const hit=await cache.match(path)
+    if(hit){
+     const b=await hit.arrayBuffer()
+     if(await valid(path,b,len))return b
+     await cache.delete(path)
+    }
+   }catch{}
+  }
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000)
+  try{
+   const response=await fetch(path,{signal:ctl.signal,cache:retry?'reload':'force-cache',priority:initial?'high':'low'})
+   if(!response.ok)throw Error('下载失败 '+path)
+   const b=await response.arrayBuffer()
+   if(!await valid(path,b,len))throw Error('分包校验失败 '+path)
+   if(cache)cache.put(path,new Response(b)).catch(()=>{})
+   return b
+  }finally{clearTimeout(timer)}
+ }
+ window.startPacks=new Map([["assets/grounds-0-4ed407d1cff5.bin",4194304],["assets/grounds-1-79c15562ad0a.bin",4194304],["assets/grounds-2-3c211dfb92ac.bin",4194304],["assets/grounds-3-2b510fe82e95.bin",4194304],["assets/distant-0-a3a07f372b09.bin",4194304],["assets/distant-1-fa4451adb09e.bin",441377]].map(c=>[c[0],window.blockData(c,0,true).catch(()=>null)]))
+})()
+</script><style>*{box-sizing:border-box}
 :root{--ink:#243d35;--faint:#53685d;--red:#973920;--paper:#fbf7eb;--line:#4c5e4b30;--wash:#355a4710;--ser:STSong,SimSun,'Songti SC',serif;--edge:max(20px,env(safe-area-inset-bottom));--left:max(24px,env(safe-area-inset-left));--top:max(22px,env(safe-area-inset-top))}
 body{margin:0;overflow:hidden;font:16px/1.5 "Microsoft YaHei",sans-serif;color:var(--ink);user-select:none;background:#dedfce}
 body.night{--ink:#fff6dd;--faint:#e9debd;--red:#ffbe8a;--paper:#162c33;--line:#ffebc736;--wash:#fff6dd0e}
@@ -318,7 +354,7 @@ body:has(#embark:not([hidden])) #toast{bottom:calc(155px + var(--edge))}
 #artQuick:hover{border-color:white}
 :is(.clean,.doing,.opened) #artQuick{display:none}
 @media(max-width:850px){#artQuick{top:auto;bottom:calc(var(--edge) + 75px);font-size:14px;padding:7px 13px}.walking #artQuick{bottom:auto;top:calc(var(--top) + 57px)}}
-</style><link rel="preload" href="assets/walk-676628e2ccdb.js" as="script" fetchpriority="high"><meta name="description" content="步入黄州安国寺，登临青云塔畔。可在浏览器中漫游、听钟、泛舟、体验六种光景。三维艺术推演。"><meta property="og:image" content="https://qinmeng827-cpu.github.io/anguo-walk/view.jpg"><link rel="icon" href="icon.svg"></head>
+</style><link rel="preload" href="assets/walk-ad9a7481b018.js" as="script" fetchpriority="high"><meta name="description" content="步入黄州安国寺，登临青云塔畔。可在浏览器中漫游、听钟、泛舟、体验六种光景。三维艺术推演。"><meta property="og:image" content="https://qinmeng827-cpu.github.io/anguo-walk/view.jpg"><link rel="icon" href="icon.svg"></head>
 <body><main></main><button id="artQuick" hidden aria-pressed="true">AI 复色示意　切换原图</button><div id="tags" hidden></div>
 <header><b>黄州</b><div><h1>安国寺与青云塔</h1><div class="panel"><em></em><strong></strong><p></p></div></div></header><section id="shore">
 <button id="postcard"><svg viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>地标打卡</button>
@@ -411,7 +447,7 @@ body:has(#embark:not([hidden])) #toast{bottom:calc(155px + var(--edge))}
 <p><strong>青云塔</strong>　按<a href="https://www.fjdh.cn/wumin/2010/10/100734129741.html" target="_blank">勘察文章</a>取基底至刹顶约 39.8 米。56 个门位含 16 个实门，题刻、朴树和石纹为示意。</p>
 <p>场地参照 <a href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer" target="_blank">Esri World Imagery</a> 目视估算。院落间距、老寺落位、屋面、园林及岸线均有推定。大雄宝殿可入内，其他殿宇以外观展示为主。未覆盖城市街区或完整湖面，不作为工程测绘和修缮依据。</p><p><strong>内景与造像</strong>　中坛参照上海玉佛禅寺<a href="https://www.yufotemple.com/view/152" target="_blank">大雄宝殿</a>，依次为阿弥陀佛、释迦牟尼佛和药师佛。按 B 或在「更多」中同位切换单尊。两种陈设均为推演，未考定安国寺现殿。按现场线索设两侧四菩萨、佛后弥勒与后通道。山门敞廊四天王参考<a href="https://ishare.ifeng.com/c/s/v00291sNGWeDd656G5rPw--nguJpYRPcr--AD-_haiQ5ZJWycw__" target="_blank">玉佛禅寺实拍</a>。全部可见造像由 Blender 工程导出。中坛按<a href="https://photovaras.blogspot.com/2020/04/templo-del-buda-de-jade.html" target="_blank">现殿实拍</a>重新塑形，三尊共享参数化结构，分别托莲、法轮、宝塔。文殊借龙座观音坐姿，普贤另配改塑石象，地藏借罗汉坐姿，十八罗汉由七件母模变化而来。参照照片与制作依据见随附署名。</p>
 <p>Scan-the-World 的基础与增补网格经缩放、焊接、部分减面和镜像、法线及着色调整。场景及渲染图按 <a target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 共享，限非商业使用，须署名、注明修改并以相同方式共享。原作均非本寺现场扫描。基础文件保留的旧像在场景中隐藏。第九版增补门厅木作、柱头、莲华浮雕、莲座、材质与互动机位，均为艺术化复原。</p><ul><li><a href="https://doi.org/10.5281/zenodo.21171068" target="_blank" rel="noopener">Guardian King of the South and Buddhist Guardian King of the East at The Asian Art Museum, San Francisco</a></li><li><a href="https://doi.org/10.5281/zenodo.21243837" target="_blank" rel="noopener">Vaishravana, the Guardian King of the North at The Asian Art Museum, San Francisco</a></li><li><a href="https://doi.org/10.5281/zenodo.21527974" target="_blank" rel="noopener">Buddha Shakyamuni</a></li><li><a href="https://doi.org/10.5281/zenodo.21679675" target="_blank" rel="noopener">Standing Bodhisattva at The Guimet Museum, Paris</a></li><li><a href="https://doi.org/10.5281/zenodo.21414651" target="_blank" rel="noopener">Avalokiteshvara Bodhisattva in the Water-Moon Form (Shuiyue Guanyin)</a></li><li><a href="https://doi.org/10.5281/zenodo.21692902" target="_blank" rel="noopener">Luohan, British Museum</a></li><li><a href="https://doi.org/10.5281/zenodo.21678579" target="_blank" rel="noopener">Henan Budai Buddha, British Museum</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21215718">Guanyin on a Dragon Throne at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21487915">Puxian at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21527748">Guardian Lion at The Asian Art Museum, San Francisco</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21243685">Elephant and Obelisk in Rome, Italy</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21647801">Guardian Lion, Northern Qi Dynasty, at the Metropolitan Museum of Art, New York</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21647674">Luohan at The Royal Ontario Museum, Canada</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21680556">Luohan at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21671014">Monk at The Royal Ontario Museum, Canada</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21354289">Iron Luohan at The Royal Ontario Museum, Ontario</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21243992">Seated Arhat at The Guimet Museum, Paris</a></li><li><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.21648558">Luohan</a></li></ul></dialog>
-<script type="application/json" id="playlist">[{"title":"晴庭 · 初晴","seconds":124.76,"db":0,"fade":4,"url":"assets/track0-4bacdaf804c5.mp3"},{"title":"晴庭 · 清风","seconds":124.96,"db":-0.3,"fade":4.45,"url":"assets/track1-d1234cb00077.mp3"},{"title":"南无阿弥陀佛","seconds":129.52,"db":-2.4,"fade":5.9,"url":"assets/track2-d170829764d7.mp3"},{"title":"金色回廊","seconds":129.6,"db":-2.5,"fade":5.25,"url":"assets/track3-2b3d3da56fc0.mp3"}]</script><script src="assets/walk-676628e2ccdb.js" onerror="loadFailed()"></script></body></html>
+<script type="application/json" id="playlist">[{"title":"晴庭 · 初晴","seconds":124.76,"db":0,"fade":4,"url":"assets/track0-4bacdaf804c5.mp3"},{"title":"晴庭 · 清风","seconds":124.96,"db":-0.3,"fade":4.45,"url":"assets/track1-d1234cb00077.mp3"},{"title":"南无阿弥陀佛","seconds":129.52,"db":-2.4,"fade":5.9,"url":"assets/track2-d170829764d7.mp3"},{"title":"金色回廊","seconds":129.6,"db":-2.5,"fade":5.25,"url":"assets/track3-2b3d3da56fc0.mp3"}]</script><script src="assets/walk-ad9a7481b018.js" onerror="loadFailed()"></script></body></html>
 
 
 
