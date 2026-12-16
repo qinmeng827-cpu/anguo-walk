@@ -1,5 +1,18 @@
 # 黄州安国寺与青云塔 · V21 署名与许可
 
+## 八位新游客
+
+八位新游客采用 Mint 上的 AI 生成静态模型（CC0 1.0），由本项目添加骨骼绑定、蒙皮与动作，沿用原有路线和对话。[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [林澄 · korean-woman-in-casual-clothes](https://mint.gg/free-3d-models/korean-woman-in-casual-clothes)
+- [白露 · realistic-young-asian-woman](https://mint.gg/free-3d-models/realistic-young-asian-woman)
+- [安禾 · woman-with-ponytail](https://mint.gg/free-3d-models/woman-with-ponytail)
+- [苏晚 · chinese-woman-in-casual-clothes](https://mint.gg/free-3d-models/chinese-woman-in-casual-clothes)
+- [何墨 · realistic-young-asian-man](https://mint.gg/free-3d-models/realistic-young-asian-man)
+- [方舟 · korean-man-in-casual-clothes](https://mint.gg/free-3d-models/korean-man-in-casual-clothes)
+- [丁砚 · man-in-denim-jacket](https://mint.gg/free-3d-models/man-in-denim-jacket)
+- [许青 · man-in-streetwear](https://mint.gg/free-3d-models/man-in-streetwear)
+
 ## 寺猫互动定稿
 
 保留 Mint 的四只猫和项目绑定的每只 30 个关节。加入按头蹭脸、眼睑动画、等候击掌、追逐羽毛和小跳、交替踩垫、吃鱼及伸展。玩具、食碗、鱼干、软垫和反馈图案由项目现场生成。呼噜声与击掌声由程序合成，原有猫叫沿用 Joseph Sardin 的 CC0 录音。猫的名字、习性、动作和放置地点均为艺术设计。
